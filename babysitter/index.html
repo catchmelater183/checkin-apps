@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babysitter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Babysitter">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhklEQVR4nO3c3Y3TQBiG0YC2BOCKDiiLuiiLKmiCC6QVQrxZr+f3s8+5jpxk5smMN+v4w6cvXx/wPx9XvwD2JQ4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9LHzuXz++LXz2Qj5//7nkeT/M/yG1Jk6bXMm8ODTR0ZxKZsQhi0FGJzL8hFQZ44we27FxKGO0oSM8aluRxWQjtpghK4cy5hsx5v3jUMYq3Ue+cxzKWKvv+Pv6nKhnHJaNHXSchW5xKGMfveaiTxzK2E2XGXHOQdQhDsvGntrnxcpBJA6i1jjsKTtrnB0rB5E4iJrisKfsr2WOrBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEG08vbWjf65RVrjpfA7H22VprsJrnrPT+6cd+Il7Xy0Lk7faLDetvL8rb53IHY+2nLF4jgyvsfnYOej7aBSHNeY9UJ9VIqDycrEcaWTiSqLR5k4mE8cROIgEgdRmTje+/Xi88fvfLR9lImD+SrFcfwDd+SROx9tE5XieNSf9UJlPMrF8ah8MlGrjEfRf9n/sfMVGFtdz3H6C9nCcXDQja7nYBpxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYOoKY4qtxK4s5Y5snIQiYOoNQ47y84aZ8fKQSQOog5x2Fn21D4vVg6iPnFYPHbTZUa6rRz62Eevuei5rehjBx1nwTkHUec4LB5r9R3//iuHPlbpPvJDthV9zDdizJtu+/Qm94WaYNxHcewJqSVktKEjPPyvFX2MM3psx24rf7PFdDTnIzcvjlcqOW3yMrwgjlcqOWjV1rwyjjeNrsf50HP3/fpcGW+6aRzKOOKOcSjjoNvFoYzjXla/gHlk8V53WTmUccIt4lDGOdePQxmnXTwOZbS4chzKaHTZOJTR7ppxKKOLC8ahjF6uFocyOrpUHMro6zpxKKO7i8ShjBGuEIcyBikfhzLGqR2HMoaqej2HLCYouXIoY456cShjmmJxKGOmSnEoY7IycShjvhpxKGOJAnEoY5Xd41DGQlv/yp61dl85WEgcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB9FvxUD28CVyyrEAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhklEQVR4nO3c3Y3TQBiG0YC2BOCKDiiLuiiLKmiCC6QVQrxZr+f3s8+5jpxk5smMN+v4w6cvXx/wPx9XvwD2JQ4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9LHzuXz++LXz2Qj5//7nkeT/M/yG1Jk6bXMm8ODTR0ZxKZsQhi0FGJzL8hFQZ44we27FxKGO0oSM8aluRxWQjtpghK4cy5hsx5v3jUMYq3Ue+cxzKWKvv+Pv6nKhnHJaNHXSchW5xKGMfveaiTxzK2E2XGXHOQdQhDsvGntrnxcpBJA6i1jjsKTtrnB0rB5E4iJrisKfsr2WOrBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEG08vbWjf65RVrjpfA7H22VprsJrnrPT+6cd+Il7Xy0Lk7faLDetvL8rb53IHY+2nLF4jgyvsfnYOej7aBSHNeY9UJ9VIqDycrEcaWTiSqLR5k4mE8cROIgEgdRmTje+/Xi88fvfLR9lImD+SrFcfwDd+SROx9tE5XieNSf9UJlPMrF8ah8MlGrjEfRf9n/sfMVGFtdz3H6C9nCcXDQja7nYBpxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYOoKY4qtxK4s5Y5snIQiYOoNQ47y84aZ8fKQSQOog5x2Fn21D4vVg6iPnFYPHbTZUa6rRz62Eevuei5rehjBx1nwTkHUec4LB5r9R3//iuHPlbpPvJDthV9zDdizJtu+/Qm94WaYNxHcewJqSVktKEjPPyvFX2MM3psx24rf7PFdDTnIzcvjlcqOW3yMrwgjlcqOWjV1rwyjjeNrsf50HP3/fpcGW+6aRzKOOKOcSjjoNvFoYzjXla/gHlk8V53WTmUccIt4lDGOdePQxmnXTwOZbS4chzKaHTZOJTR7ppxKKOLC8ahjF6uFocyOrpUHMro6zpxKKO7i8ShjBGuEIcyBikfhzLGqR2HMoaqej2HLCYouXIoY456cShjmmJxKGOmSnEoY7IycShjvhpxKGOJAnEoY5Xd41DGQlv/yp61dl85WEgcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB9FvxUD28CVyyrEAAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Babysitter%22%2C%22short_name%22%3A%22Babysitter%22%2C%22description%22%3A%22Daily%20check-in%20texts%20to%20my%20kid%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2314161c%22%2C%22theme_color%22%3A%22%2314161c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhklEQVR4nO3c3Y3TQBiG0YC2BOCKDiiLuiiLKmiCC6QVQrxZr%2Bf3s8%2B5jpxk5smMN%2Bv4w6cvXx/wPx9XvwD2JQ4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9LHzuXz%2B%2BLXz2Qj5//7nkeT/M/yG1Jk6bXMm8ODTR0ZxKZsQhi0FGJzL8hFQZ44we27FxKGO0oSM8aluRxWQjtpghK4cy5hsx5v3jUMYq3Ue%2BcxzKWKvv%2BPv6nKhnHJaNHXSchW5xKGMfveaiTxzK2E2XGXHOQdQhDsvGntrnxcpBJA6i1jjsKTtrnB0rB5E4iJrisKfsr2WOrBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEG08vbWjf65RVrjpfA7H22VprsJrnrPT%2B6cd%2BIl7Xy0Lk7faLDetvL8rb53IHY%2B2nLF4jgyvsfnYOej7aBSHNeY9UJ9VIqDycrEcaWTiSqLR5k4mE8cROIgEgdRmTje%2B/Xi88fvfLR9lImD%2BSrFcfwDd%2BSROx9tE5XieNSf9UJlPMrF8ah8MlGrjEfRf9n/sfMVGFtdz3H6C9nCcXDQja7nYBpxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYOoKY4qtxK4s5Y5snIQiYOoNQ47y84aZ8fKQSQOog5x2Fn21D4vVg6iPnFYPHbTZUa6rRz62Eevuei5rehjBx1nwTkHUec4LB5r9R3//iuHPlbpPvJDthV9zDdizJtu%2B/Qm94WaYNxHcewJqSVktKEjPPyvFX2MM3psx24rf7PFdDTnIzcvjlcqOW3yMrwgjlcqOWjV1rwyjjeNrsf50HP3/fpcGW%2B6aRzKOOKOcSjjoNvFoYzjXla/gHlk8V53WTmUccIt4lDGOdePQxmnXTwOZbS4chzKaHTZOJTR7ppxKKOLC8ahjF6uFocyOrpUHMro6zpxKKO7i8ShjBGuEIcyBikfhzLGqR2HMoaqej2HLCYouXIoY456cShjmmJxKGOmSnEoY7IycShjvhpxKGOJAnEoY5Xd41DGQlv/yp61dl85WEgcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB9FvxUD28CVyyrEAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image/png%22%7D%5D%7D">
+<style>
+:root{--bg:#14161c;--card:#1e222b;--card2:#262b36;--tx:#eef0f5;--dim:#9aa3b5;--acc:#ffb347;--acc2:#ffd28a;--ok:#5fd18a;--bad:#ff6b6b;--line:#323846}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-bottom:100px}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 6px;display:flex;align-items:baseline;gap:10px}
+header h1{margin:0;font-size:24px;letter-spacing:.3px}header span{color:var(--dim);font-size:14px}
+main{padding:6px 14px 110px;max-width:640px;margin:0 auto}
+h2{font-size:20px;margin:18px 2px 10px}h2 small{color:var(--dim);font-weight:400;font-size:14px}
+h3{margin:16px 0 4px;font-size:16px;color:var(--acc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card p{margin:6px 0 2px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--acc)}
+.personal{border-color:#5a4524;background:#241f17}
+.why{background:#1b2230}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 2px 6px}
+.date{font-weight:600}
+.chip{font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 10px;border-radius:99px}
+.chip.joke{background:#ffb347;color:#222}.chip.wisdom{background:#7ab8ff;color:#10233a}
+.banner{background:#3a2d12;border:1px solid var(--acc);color:#ffe4b0;border-radius:14px;padding:12px 14px;margin:8px 0}
+.banner.ok{background:#12301f;border-color:var(--ok);color:#c9f5da}
+.banner.warn{background:#2f1a1a;border-color:var(--bad);color:#ffd2d2}
+.note{color:var(--dim);padding:8px 4px}
+.fine{color:var(--dim);font-size:14px;margin:8px 2px}
+.optlabel{font-size:13px;color:var(--dim);margin-bottom:6px}.optlabel span{margin-left:6px;padding:1px 8px;border:1px solid var(--line);border-radius:99px}
+.tick{color:var(--ok)}
+.opt.picked{border-color:var(--ok);background:#17261e}
+textarea,input,select{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+textarea{resize:vertical}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{flex:1 1 auto;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--acc);color:#241a07;border-color:var(--acc)}
+.btn.danger{color:var(--bad)}
+.btn.big{width:100%;min-height:58px;margin:12px 0 4px;font-size:18px}
+.btn:active{filter:brightness(1.2)}
+.link{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#10121a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--dim);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+details.sect{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0}
+details.sect summary{padding:16px;font-weight:700;font-size:18px;cursor:pointer;list-style:none;min-height:54px}
+details.sect summary::-webkit-details-marker{display:none}
+details.sect summary:after{content:'+';float:right;color:var(--acc)}details.sect[open] summary:after{content:'\2212'}
+.sbody{padding:0 14px 14px}
+.lbl{display:block;margin:14px 2px 6px;font-weight:600}.lbl small{color:var(--dim);font-weight:400}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.row input{flex:1;min-width:0}
+.icon{flex:0 0 46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--dim);font-size:16px;cursor:pointer}
+.icon.on{color:var(--acc);border-color:var(--acc)}.icon.del{color:var(--bad)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+.seg button{flex:1;min-height:48px;background:var(--card2);border:0;color:var(--dim);font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:#241a07}
+.arrow{color:var(--dim)}
+.swap{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.chk{display:inline-block;font-size:14px;color:var(--dim);margin:4px 10px 4px 0}
+.chips i{display:inline-block;font-style:normal;font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin:2px}
+.meta{font-size:14px;color:var(--dim);margin:2px 2px 8px}.okc{color:var(--ok)}.dim{color:var(--dim)}
+.setlabel{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:1px;margin:10px 0 2px}
+.hopt{font-size:15px;padding:8px 6px;border-top:1px solid var(--line)}
+.hopt.picked{background:#17261e;border-radius:8px}
+.hopt .n{display:inline-block;width:20px;color:var(--dim)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:#fff;color:#111;padding:12px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;max-width:90%;z-index:9;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.seg.big3 button{min-height:56px;font-size:16px}
+.setup p{color:var(--dim)}
+</style>
+</head>
+<body>
+<header><h1>Babysitter</h1><span id="sub">daily check-in with my kid</span></header>
+<main id="app"></main>
+<nav id="navbar">
+<button data-view="today">Today</button>
+<button data-view="history">History</button>
+<button data-view="settings">Settings</button>
+<button data-view="help">Help</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Babysitter: core (pure logic, no DOM) ===== */
+var TZ = 'America/New_York';
+var ANCHOR_JOKE = '2026-11-26';
+var STORE_KEY = 'babysitter.share.v1';
+
+var JOKES = [
+"I told a joke about the city bus. Still waiting for it to show up.",
+"I only know 25 letters of the alphabet. I don't know y.",
+"I tried a push-up today. The floor won. Rematch tomorrow.",
+"I told my belt it was too tight. It said hold on, I've got your back.",
+"I'm reading a book on anti-gravity. I can't put it down.",
+"I tried to catch fog this morning. I mist.",
+"Why did the scarecrow get promoted? He was outstanding in his field.",
+"I used to hate facial hair, but then it grew on me.",
+"What do you call a fake noodle? An impasta.",
+"The corner-store cat got promoted to manager. Still sleeps on the job, but now it comes with a title.",
+"Why can't you trust the stairs in my building? They're always up to something.",
+"My landlord says the apartment has character. That's code for the radiator has opinions.",
+"Only in this town can a dollar slice cost two dollars and still be called a dollar slice.",
+"Why did the bike fall over? It was two tired.",
+"I started working for the bus company. Turns out the delays aren't my fault, they're a team effort.",
+"What do you call cheese that isn't yours? Nacho cheese.",
+"I'd tell you a construction joke, but I'm still working on it.",
+"Why did the coffee file a police report? It got mugged.",
+"I told the elevator in my building I'd be right back. It said take your time, I'm not going anywhere.",
+"I moved my car for street cleaning day. Best cardio I get all week.",
+"Why did the math book look sad? It had too many problems.",
+"What did the zero say to the eight? Nice belt.",
+"I finally folded a fitted sheet perfectly. Nobody was there to see it, so it never happened.",
+"Why don't eggs tell jokes? They'd crack each other up.",
+"My phone says 1% battery. That's the most honest thing it's said all day.",
+"I asked the pigeon on my fire escape for rent. It just looked at me and kept eating.",
+"Why was the cookie sad? Its mom was a wafer so long.",
+"I'm so good at sleeping I can do it with my eyes closed.",
+"What's a pirate's favorite letter? You'd think R, but his first love is the C.",
+"I was gonna tell you a joke about pizza, but it's too cheesy.",
+"The city bus and I have one thing in common: we both run late and blame the people in front of us.",
+"My cooking and the smoke alarm have a real relationship. Every time I cook, it sings.",
+"What do you call a bear with no teeth? A gummy bear.",
+"Why did the tomato blush? It saw the salad dressing.",
+"What do you call a magic dog? A labracadabrador.",
+"My gym membership and I have an understanding: they take my money, I take the stairs once a month.",
+"Why don't scientists trust atoms? They make up everything.",
+"What do you call a sleeping bull? A bulldozer.",
+"I got a new apartment with a view. The view is another apartment.",
+"My cousin says he can fix anything with duct tape and confidence. The confidence has been holding up better.",
+"How do you organize a space party? You planet.",
+"What did the left eye say to the right eye? Between us, something smells.",
+"I told the barber to give me what he gives everybody. Now I look like every guy on my block.",
+"What's brown and sticky? A stick.",
+"I asked my GPS for directions to my own house. It said recalculating, and then it quit.",
+"Why did the golfer bring two pairs of pants? In case he got a hole in one.",
+"Only in a big city can you hear a full argument on the train and wish your stop was further.",
+"Nobody burns the rice on purpose, but my whole family fights over the crispy part at the bottom of the pot.",
+"My grandma doesn't need GPS. Yelling directions from the back seat has worked since 1974.",
+"I told my aunt I was on a budget. Next thing I knew there was a plate in my hands and a speech about eating first.",
+"I'd tell you a joke about Wi-Fi, but I don't think we'd connect.",
+"What do you call a fish in a bowtie? Sofishticated.",
+"The corner-store cat doesn't work here. It just supervises.",
+"What did the ocean say to the shore? Nothing, it just waved.",
+"I'm great at multitasking. I can waste time, be unproductive, and procrastinate all at once.",
+"Why did the phone wear glasses? It lost its contacts.",
+"Nobody in my family has ever left a family dinner hungry. We just leave with plastic containers we'll never return.",
+"Why did the chicken join a band? It had the drumsticks.",
+"What's the difference between a slice of pizza and a stubborn dad? The pizza folds first.",
+"I lost my thesaurus. I'm at a loss for words, terms, and expressions.",
+"What did the janitor say when he jumped out of the closet? Supplies!",
+"I'm afraid for the calendar. Its days are numbered.",
+"I used to be a banker, but I lost interest.",
+"What do you call a belt made out of watches? A waist of time.",
+"I bought sneakers from a guy on the corner. He said they were real. They were real close.",
+"Why did the stadium get hot after the game? All the fans left."
+];
+
+var WISDOM = [
+"Don't let anybody rent space in your head for free. If they want in, charge 'em premium rates.",
+"Move quiet and let your results do the talking. Loud never paid a bill.",
+"Your word is your whole name. People forget what you said, but they never forget whether you did it.",
+"This world don't owe you nothing, and that's good news, because everything you got, you earned. So go get it.",
+"You can't control the weather, but you can always carry an umbrella.",
+"Show up on the bad days. The good days take care of themselves.",
+"Small steps every day beat big plans someday.",
+"You don't have to be the strongest in the room. Just the one who keeps showing up.",
+"Be nice to everybody on the way up. The elevator goes both ways.",
+"If you gotta ask whether it's a warning sign, it's a warning sign. Trust your gut, it got my genes.",
+"Don't chase people. Do your thing, and the right ones will keep up.",
+"Your energy is a bus pass. Don't swipe it for people who ain't going your way.",
+"Walk like you know where you're going, even if you're lost. That's how half the neighborhood gets around.",
+"Be the kind of person your grandma would brag about in the grocery line.",
+"A good plan today beats a perfect plan never.",
+"Say it with your chest, but say it with manners.",
+"Stay humble. The bus stops for everybody, even the ones in a rush.",
+"Your future self is watching. Make 'em proud, not nervous.",
+"You don't have to answer every call. Pick up the ones that sound like home.",
+"Do it scared. Courage ain't the absence of nerves, it's showing up with 'em.",
+"Don't compare your chapter 3 to somebody else's chapter 20.",
+"Spend money like it's big-city rent: on purpose.",
+"Keep your circle small and your standards big.",
+"Speak up. The quiet ones get the leftovers.",
+"Learn something new every day. Even the pigeons figured out where the crumbs are.",
+"Be early. Early never had to apologize.",
+"You're allowed to outgrow people. Just do it with class.",
+"If it costs you your peace, it's too expensive, no matter how good the sale is.",
+"Listen twice as much as you talk. You got two ears and one mouth for a reason.",
+"Mistakes are just tuition. Pay it once and graduate.",
+"When life gives you a long red light, enjoy the radio.",
+"Always bring a jacket. Weather changes, people change, you stay ready.",
+"Be good to the people who are good to you. Simple as peanut butter and jelly.",
+"Ask for what you want. The worst they say is no, and you already don't have it.",
+"Confidence is quiet. Insecurity is the one honking in traffic.",
+"Take the compliment. Smile, say thank you, and keep it moving.",
+"Home is wherever they know how you take your coffee.",
+"You're built from every stubborn person who raised you. Use it.",
+"Slow is fine. Stopped is the only problem.",
+"Pay attention to who shows up when it's not convenient.",
+"Treat the doorman and the CEO the same. You'll sleep better.",
+"Don't borrow trouble. The world's got plenty on its own.",
+"If you can't fix it today, put it down and eat something. Tomorrow you'll be sharper.",
+"You're allowed to say no. It's a full sentence, and it's free.",
+"Keep your receipts, your promises, and your cool.",
+"Be the one who texts first. Somebody's waiting on it.",
+"The best comeback is a good life and a clean credit score.",
+"You come from strong, stubborn people. Be careful how you use the second part.",
+"Do your homework on people the same way you do on a used car.",
+"The comeback is always better than the setback. Stay for the second half.",
+"Learn to cook one dish perfectly. People remember who feeds them.",
+"Be kind. It costs nothing and still gets you the good seat.",
+"Don't let a bad day write your whole story. It's one page.",
+"Dream big, budget small, and always keep something in savings.",
+"You'll never regret being polite. You'll regret the voicemail you left mad.",
+"Hustle, but come home. The work will always be there.",
+"Own your accent, your block, and your last name. That's all part of the flex.",
+"Nobody's watching as close as you think. Go ahead and dance.",
+"Good things take time. So does rice, and look how that turns out.",
+"Don't text when you're mad. Write it, read it, delete it. Then eat.",
+"Walk away from anything that makes you smaller.",
+"Be the calm in the room. People notice who didn't panic.",
+"You are enough. And if anybody says different, send 'em to me.",
+"Stay curious. Smart is just curious with a good memory."
+];
+
+var PERSONAL = [
+"I love my {kid}, and I know {they} {~love} me back, even on the days the phone stays quiet. That's not going anywhere.",
+"My {kid} knows I'm in {their} corner. {They} {~love} me, I love {them}, and one little text just keeps the lights on.",
+"I don't have to be perfect. I just have to show up, and {they} already {~love} me for it.",
+"{They} {~love} me. I love {them}. Everything else is just logistics.",
+"A quiet phone doesn't mean a quiet heart. {They} {~love} me, and I'm never gonna doubt that.",
+"I'm {their} {pw}, and nothing about that changes. {They} {~know} I love {them}, and I know {they} {~love} me back.",
+"Whatever kind of day it is, one thing stays true: my {kid} loves me and I love {them}.",
+"{They} might not answer fast, but {they} always {~feel} it. I love {them} and {they} {~love} me.",
+"Being {their} {pw} is the best thing about me, and {they} {~love} me back. Today I get to remind {them}.",
+"I got a {kid} who loves me and a {pw}'s job to love {them} back out loud. Let's go do the job.",
+"Love like ours doesn't run on the clock. {They} {~know}, I know, and today I say it again.",
+"I'm proud of {them}, I love {them}, and {they} {~love} me. That's the whole story.",
+"Some days {they} {~text} back right away, some days {they} {doesnt}. Either way, I know {they} {~love} me.",
+"{Theyre} my {kid}. I'm {their} {pw}. That connection is solid, and I'm just keeping it warm."
+];
+
+var WHY_LABELS = {
+  need:'What {they} {~need} from you',
+  you:'What you need from {them}',
+  psych:'The psychology of it',
+  social:'The social side of it'
+};
+var WHY = [
+{a:'need', text:"{They} {~need} proof, not just words, that {their} {pw} is in {their} corner. A text on an ordinary Tuesday does more than a speech on a birthday."},
+{a:'need', text:"Kids read consistency as love. When {they} can count on hearing from you, {they} {~learn} what steady looks like, and that shapes who {they} trust later."},
+{a:'need', text:"{They} {~need} a place where {they} {doesnt} have to perform. Your text is a spot where {they} can just be your {kid}."},
+{a:'need', text:"{Theyre} watching how you show up, and {theyre} learning from it what to expect from other people. Be the standard."},
+{a:'need', text:"Even if {they} {~answer} with one word or an emoji, it landed. A late reply usually means a busy life, not a closed door."},
+{a:'you', text:"You need {them} too. Hearing from {them}, even in a text, reminds you who you're building for and gives your day something to aim at."},
+{a:'you', text:"{Their} replies keep you grounded. A thumbs-up from {them} can fix a rough afternoon better than any pep talk you give yourself."},
+{a:'you', text:"Being {their} {pw} is part of who you are. Keeping that thread alive keeps you connected to the best version of you."},
+{a:'you', text:"You get to be the one {they} {~laugh} with. That joy is yours to protect, and it only grows if you keep feeding it."},
+{a:'you', text:"Reaching out is a muscle. The more you use it, the less it costs, and the more of {their} life you get to be part of."},
+{a:'psych', text:"Feeling steadily connected to a caring family member tends to help people feel secure and confident, and that comfort can last a lifetime. Short, regular contact builds it better than rare big gestures."},
+{a:'psych', text:"Small, predictable moments of contact create a sense of safety. {They} {~learn}: I've got someone who checks in on me. That's a quiet kind of strength."},
+{a:'psych', text:"Shared humor is a bonding tool. Laughing together builds trust and makes the harder conversations easier when the time comes."},
+{a:'psych', text:"Knowing someone is thinking about you tends to lift your mood, {theirs} and yours. A two-line text is an easy way to hand that over."},
+{a:'psych', text:"Kids who feel known by someone in the family usually feel more comfortable being themselves everywhere else. Your texts say: I know you, and I like you."},
+{a:'social', text:"How you stay in touch becomes {their} blueprint for friendships and relationships. Reaching out first, with humor and no pressure, is a skill {theyre} picking up from you."},
+{a:'social', text:"A steady connection with {their} {pw} gives {them} a person to call for advice or a laugh, and that kind of support network matters at every age."},
+{a:'social', text:"Families are built on small habits. A daily text keeps you in each other's stories, even when schedules and distance get in the way."},
+{a:'social', text:"When you stay in touch, you stay part of {their} circle: {their} wins, {their} jokes, {their} people. Showing up now keeps the door open for the big moments later."},
+{a:'social', text:"Being easy to reach makes it easy for {them} to come to you with what's on {their} mind. Trust gets built in the small, regular moments."}
+];
+
+var NICKS = {
+  daughter:['mija','baby girl','baby','honey bunny','princess','baby queen'],
+  son:['mijo','champ','big man','buddy','kiddo','my boy'],
+  other:['kiddo','baby','buddy','champ']
+};
+function defaultNicksFor(kind){return (NICKS[kind]||NICKS.other).slice();}
+var DEFAULT_NICKS = NICKS.daughter;
+var VIBE = {'mija':'warm','baby girl':'warm','baby':'playful','honey bunny':'playful','princess':'wise','baby queen':'wise','mijo':'warm','champ':'playful','big man':'wise','buddy':'playful','kiddo':'warm','my boy':'wise'};
+var DEFAULT_SIGNOFFS = ['Call me when you get a sec.','Hit me back whenever.','No rush, just wanted you to know.'];
+
+var HEAVY = ['die','dies','died','dying','dead','death','deadly','kill','kills','killed','killing','suicide','suicidal','drug','drugs','overdose','jail','prison','arrest','arrested','cancer','sick','sickness','illness','disease','hospital','rehab','recovery','relapse','sober','sobriety','addict','addicted','addiction','alcoholic','alcohol','funeral','cemetery','grave','coffin','abuse','abused','depressed','depression','anxiety','trauma','gun','guns','shoot','shooting','murder','rape','weapon','cancer','chemo','therapy','diagnosis','surgery','bleeding','blood','hurt myself','self-harm'];
+
+var TONES = {
+  funny: {label:'Warm and funny parent (default)',
+    joke:['{Pw} joke of the day:','Okay, listen:','Got one for you:','Check this out:'],
+    wisdom:['Word from {ref}:','Listen to {ref}:','Real talk:','Free advice, no charge:']},
+  warm: {label:'Warm and gentle',
+    joke:["Here's one to make you smile:","Thinking of you, and a little joke:"],
+    wisdom:["Something I've been thinking about:","A little thought for your day:"]},
+  dry: {label:'Dry and sarcastic',
+    joke:["Here's a joke. Brace yourself:","{Pw} humor, no refunds:"],
+    wisdom:["Unsolicited advice from {ref}:","You didn't ask, but:"]},
+  oldschool: {label:'Old-school',
+    joke:["Here's a good one:","I've got a joke for you:"],
+    wisdom:["Here's something I was taught:","A lesson worth keeping:"]},
+  custom: {label:'My own (type my lead-ins)', joke:[], wisdom:[]}
+};
+
+/* ---------- relationship templating ---------- */
+var PRON = {
+  she:{subj:'she',obj:'her',poss:'her',theirs:'hers',plural:false},
+  he:{subj:'he',obj:'him',poss:'his',theirs:'his',plural:false},
+  they:{subj:'they',obj:'them',poss:'their',theirs:'theirs',plural:true}
+};
+function relProfile(settings){
+  var r=(settings&&settings.rel)||{kind:'daughter'};
+  var word,pron;
+  if(r.kind==='daughter'){word='daughter';pron='she';}
+  else if(r.kind==='son'){word='son';pron='he';}
+  else {word=String(r.word||'').trim()||'kid'; pron=PRON[r.pron]?r.pron:'they';}
+  var p=PRON[pron];
+  return {kind:r.kind,word:word,pron:pron,subj:p.subj,obj:p.obj,poss:p.poss,theirs:p.theirs,plural:p.plural};
+}
+function meProfile(settings){
+  var m=(settings&&settings.me)||'parent';
+  if(m==='dad') return {pw:'dad',ref:'your old man'};
+  if(m==='mom') return {pw:'mom',ref:'your mom'};
+  return {pw:String(settings&&settings.meWord||'').trim().toLowerCase()||'parent',ref:'me'};
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function conj(verb,plural){
+  if(plural) return verb;
+  if(/[^aeiou]y$/.test(verb)) return verb.slice(0,-1)+'ies';
+  if(/(s|sh|ch|x|z)$/.test(verb)) return verb+'es';
+  return verb+'s';
+}
+/* {kid} {they} {them} {their} {theirs} {theyre} {doesnt} {is} {has} {~verb} {pw} {ref}; capitalised token = capitalised word */
+function tpl(text, settings){
+  var r=relProfile(settings), m=meProfile(settings);
+  return String(text).replace(/\{(~?)([A-Za-z_]+)\}/g,function(whole,tilde,name){
+    var low=name.toLowerCase(), out=null;
+    if(tilde){ out=conj(low,r.plural); }
+    else switch(low){
+      case 'kid': out=r.word; break;
+      case 'they': out=r.subj; break;
+      case 'them': out=r.obj; break;
+      case 'their': out=r.poss; break;
+      case 'theirs': out=r.theirs; break;
+      case 'theyre': out=r.subj+(r.plural?"'re":"'s"); break;
+      case 'doesnt': out=r.plural?"don't":"doesn't"; break;
+      case 'is': out=r.plural?'are':'is'; break;
+      case 'has': out=r.plural?'have':'has'; break;
+      case 'pw': out=m.pw; break;
+      case 'ref': out=m.ref; break;
+    }
+    if(out===null) return whole;
+    return name.charAt(0)!==name.charAt(0).toLowerCase() ? cap(out) : out;
+  });
+}
+function sameSet(a,b){
+  var x=a.map(function(s){return s.toLowerCase();}).sort(), y=b.map(function(s){return s.toLowerCase();}).sort();
+  return x.length===y.length && x.every(function(v,i){return v===y[i];});
+}
+/* switch relationship; nicknames follow only if they're still the old defaults, otherwise ask */
+function applyRelationship(settings, newRel, confirmFn){
+  var oldD=defaultNicksFor(relProfile(settings).kind), newD=defaultNicksFor(newRel.kind);
+  settings.rel=newRel;
+  if(sameSet(oldD,newD)) return 'same';
+  var doSwitch=false;
+  if(sameSet(settings.nicknames||[],oldD)) doSwitch=true;
+  else if(confirmFn && confirmFn(newD)) doSwitch=true;
+  if(!doSwitch) return 'kept';
+  settings.nicknames=newD;
+  if(settings.pinned && newD.indexOf(settings.pinned)<0) settings.pinned='';
+  return 'switched';
+}
+
+function defaultSettings(){
+  return {
+    number:'',
+    rel:{kind:'daughter',word:'',pron:'they'},
+    me:'',
+    meWord:'',
+    setupDone:false,
+    nicknames: defaultNicksFor('daughter'),
+    pinned:'',
+    signoffs: DEFAULT_SIGNOFFS.slice(),
+    signoffMode:'rotate',
+    fixedSignoff: DEFAULT_SIGNOFFS[0],
+    tone:'funny',
+    customLeads:[],
+    slang:[],
+    slangFreq:'some',
+    blocked:[],
+    swaps:[],
+    samples:'',
+    notifOn:false,
+    lastNotified:''
+  };
+}
+
+/* ---------- dates ---------- */
+function etParts(d){
+  var f = new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  var o={}; f.formatToParts(d).forEach(function(p){o[p.type]=p.value;});
+  return {ymd:o.year+'-'+o.month+'-'+o.day, hour:(parseInt(o.hour,10)%24), minute:parseInt(o.minute,10)};
+}
+function dayNum(ymd){var p=ymd.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000);}
+function dayType(ymd){
+  var diff = dayNum(ymd)-dayNum(ANCHOR_JOKE);
+  return (((diff%2)+2)%2===0) ? 'joke' : 'wisdom';
+}
+function prettyDate(ymd){
+  var p=ymd.split('-');
+  return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12)).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
+
+/* ---------- text helpers ---------- */
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function applySwaps(text, swaps, scope){
+  var out=String(text);
+  (swaps||[]).forEach(function(s){
+    if(!s || !s.from || !s[scope]) return;
+    var re = new RegExp("(^|[^A-Za-z0-9'])("+escRe(s.from)+")(?![A-Za-z0-9])","gi");
+    out = out.replace(re, function(m,pre,word){
+      var to = String(s.to||'');
+      if(to && word.charAt(0)!==word.charAt(0).toLowerCase()) to = to.charAt(0).toUpperCase()+to.slice(1);
+      return pre+to;
+    });
+  });
+  return out;
+}
+function allBlocked(settings){
+  var u=(settings.blocked||[]).map(function(x){return String(x).trim().toLowerCase();}).filter(Boolean);
+  return HEAVY.concat(u);
+}
+function findBlocked(text, settings){
+  var t=String(text).toLowerCase();
+  var list=allBlocked(settings);
+  for(var i=0;i<list.length;i++){
+    var w=list[i];
+    var re=new RegExp("(^|[^a-z0-9'])"+escRe(w)+"(?![a-z0-9])");
+    if(re.test(t)) return w;
+  }
+  return null;
+}
+function endPunct(s){s=String(s).trim(); return /[.!?]["')\]]?$/.test(s)?s:s+'.';}
+var KEEP_CAP = ['I','Wi-Fi','GPS'];
+function lowerFirst(s){
+  var w=s.split(/\s/)[0].replace(/[^A-Za-z'-]/g,'');
+  if(w==='I' || /^I['’]/.test(w) || /^[A-Z]{2,}/.test(w) || KEEP_CAP.indexOf(w)>=0) return s;
+  return s.charAt(0).toLowerCase()+s.slice(1);
+}
+function terciles(bank){var l=bank.map(function(t){return t.length;}).sort(function(a,b){return a-b;});return [l[Math.floor(l.length/3)],l[Math.floor(2*l.length/3)]];}
+var CUTS={joke:terciles(JOKES),wisdom:terciles(WISDOM)};
+function lengthCat(s,type){var n=s.length,c=CUTS[type]; return n<c[0]?'S':(n<c[1]?'M':'L');}
+
+/* ---------- random ---------- */
+function shuffle(a,rng){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a,rng){return a[Math.floor(rng()*a.length)];}
+
+/* ---------- picking nickname / sign-off ---------- */
+function entriesBefore(history, ymd){
+  return history.filter(function(e){return e.date<ymd;}).sort(function(a,b){return a.date<b.date?1:-1;});
+}
+function pickNickname(settings, history, ymd, type, rng){
+  var list=(settings.nicknames||[]).filter(Boolean);
+  if(!list.length) list=DEFAULT_NICKS.slice();
+  if(settings.pinned && list.indexOf(settings.pinned)>=0) return settings.pinned;
+  var prior=entriesBefore(history,ymd);
+  var recent=prior.slice(0,3).map(function(e){return String(e.nickname).toLowerCase();});
+  var cands=list.filter(function(n){return recent.indexOf(n.toLowerCase())<0;});
+  if(!cands.length){
+    // list too short to honor the 3-day rule: take the least recently used
+    var last={}; prior.forEach(function(e){var k=String(e.nickname).toLowerCase(); if(!(k in last)) last[k]=e.date;});
+    var sorted=list.slice().sort(function(a,b){return (last[a.toLowerCase()]||'0')<(last[b.toLowerCase()]||'0')?-1:1;});
+    return sorted[0];
+  }
+  var want = type==='joke' ? ['playful','warm'] : ['wise','warm'];
+  var pref=cands.filter(function(n){return want.indexOf(VIBE[n.toLowerCase()])>=0;});
+  if(pref.length && rng()<0.8) cands=pref;
+  return pick(cands,rng);
+}
+function pickSignoff(settings, history, ymd, rng){
+  var list=(settings.signoffs||[]).filter(Boolean);
+  if(!list.length) list=DEFAULT_SIGNOFFS.slice();
+  if(settings.signoffMode==='fixed'){
+    return list.indexOf(settings.fixedSignoff)>=0 ? settings.fixedSignoff : list[0];
+  }
+  var prior=entriesBefore(history,ymd);
+  var lastS=prior.length?prior[0].signoff:null;
+  var c=list.filter(function(s){return s!==lastS;});
+  if(!c.length) c=list;
+  return pick(c,rng);
+}
+
+/* ---------- drafts ---------- */
+function leadsFor(settings,type){
+  if(settings.tone==='custom') return (settings.customLeads||[]).filter(Boolean);
+  return (TONES[settings.tone]||TONES.funny)[type];
+}
+function buildDraft(opts){
+  var s=opts.settings, rng=opts.rng;
+  var content=endPunct(opts.content);
+  var lead=opts.lead||'';
+  if(lead){
+    lead=lead.trim();
+    if(/[:\-—]$/.test(lead)) content=lowerFirst(content);
+  }
+  var body=(lead?lead+' ':'')+content;
+  if(opts.slang) body+=' '+endPunct(opts.slang);
+  var text='Love you, '+opts.nickname+'. '+body+' '+endPunct(opts.signoff);
+  return applySwaps(tpl(text, s), s.swaps, 'drafts');
+}
+function usedMap(history, type){
+  var m={}; // id -> last date used
+  history.forEach(function(e){
+    if(e.type!==type) return;
+    (e.rounds||[]).forEach(function(r){r.forEach(function(o){ if(!(o.id in m) || m[o.id]<e.date) m[o.id]=e.date; });});
+  });
+  return m;
+}
+function generateOptions(ctx){
+  var s=ctx.settings, rng=ctx.rng||Math.random, type=ctx.type;
+  var bank=(type==='joke'?JOKES:WISDOM);
+  var prefix=type==='joke'?'j':'w';
+  var items=bank.map(function(t,i){return {id:prefix+i,text:t,cat:lengthCat(t,type)};})
+                .filter(function(it){return !findBlocked(it.text,s);});
+  var used=usedMap(ctx.history,type);
+  var fresh=shuffle(items.filter(function(it){return !(it.id in used);}),rng);
+  var ordered=fresh;
+  if(fresh.length<5){
+    var stale=items.filter(function(it){return it.id in used;});
+    stale=shuffle(stale,rng).sort(function(a,b){return used[a.id]<used[b.id]?-1:(used[a.id]>used[b.id]?1:0);});
+    ordered=fresh.concat(stale);
+  }
+  var pool0=fresh.length>=5?fresh:ordered;
+  var cnt={S:0,M:0,L:0}; pool0.forEach(function(it){cnt[it.cat]++;});
+  var cats=['S','M','L'].filter(function(c){return cnt[c]>0;}).sort(function(a,b){return cnt[b]-cnt[a];});
+  var targets=shuffle([0,1,0,2,1].map(function(ix){return cats[ix%cats.length];}),rng);
+  var leads=leadsFor(s,type);
+  var slangList=(s.slang||[]).filter(function(x){return String(x).trim();});
+  var freq={off:0,some:0.3,lots:0.6}[s.slangFreq]; if(freq===undefined) freq=0.3;
+  var chosen=[], taken={};
+  // windows: try to honor length targets within the "freshest" tier first
+  for(var ti=0;ti<targets.length;ti++){
+    var cat=targets[ti], got=null;
+    var tiers=[fresh, ordered];
+    for(var t=0;t<tiers.length && !got;t++){
+      var pool=tiers[t].filter(function(it){return !taken[it.id];});
+      var prefer=pool.filter(function(it){return it.cat===cat;}).concat(pool.filter(function(it){return it.cat!==cat;}));
+      for(var k=0;k<prefer.length;k++){
+        var it=prefer[k];
+        var lead = (it.cat!=='S' && leads.length && rng()<0.5) ? pick(leads,rng) : '';
+        var slang = (slangList.length && rng()<freq) ? pick(slangList,rng) : '';
+        var text=buildDraft({settings:s,rng:rng,content:it.text,lead:lead,slang:slang,nickname:ctx.nickname,signoff:ctx.signoff});
+        if(findBlocked(text,s)) {
+          text=buildDraft({settings:s,rng:rng,content:it.text,lead:'',slang:'',nickname:ctx.nickname,signoff:ctx.signoff});
+          if(findBlocked(text,s)) continue;
+        }
+        got={id:it.id,text:text,cat:it.cat,base:it.text};
+        taken[it.id]=1; break;
+      }
+    }
+    if(got) chosen.push(got);
+  }
+  return chosen;
+}
+
+/* ---------- phone / links ---------- */
+function normalizeNumber(v){
+  v=String(v||'').trim(); if(!v) return null;
+  var digits=v.replace(/\D/g,'');
+  if(v.charAt(0)==='+') return digits.length>=8 ? '+'+digits : null;
+  if(digits.length===10) return '+1'+digits;
+  if(digits.length===11 && digits.charAt(0)==='1') return '+'+digits;
+  return null;
+}
+function smsLink(number, body){
+  var n=normalizeNumber(number); if(!n) return null;
+  return 'sms:'+n+'?&body='+encodeURIComponent(body);
+}
+
+/* ---------- day content ---------- */
+function dayIndexPick(arr, ymd, mult){
+  return arr[(((dayNum(ymd)*mult)%arr.length)+arr.length)%arr.length];
+}
+function pickWhy(ymd){
+  var n=dayNum(ymd); var angles=['need','you','psych','social'];
+  var a=angles[((n%4)+4)%4];
+  var items=WHY.filter(function(w){return w.a===a;});
+  return items[Math.floor(n/4)%items.length];
+}
+function makeEntry(settings, history, ymd, rng){
+  var type=dayType(ymd);
+  var nickname=pickNickname(settings,history,ymd,type,rng);
+  var signoff=pickSignoff(settings,history,ymd,rng);
+  var e={date:ymd,type:type,nickname:nickname,signoff:signoff,
+    personal:dayIndexPick(PERSONAL,ymd,5),
+    why:pickWhy(ymd),
+    rounds:[],picked:null,startedAt:new Date().toISOString()};
+  var opts=generateOptions({settings:settings,history:history.concat([e]),type:type,nickname:nickname,signoff:signoff,rng:rng});
+  e.rounds.push(opts.map(function(o){return {id:o.id,text:o.text,cat:o.cat};}));
+  return e;
+}
+function regenerate(settings, history, entry, rng){
+  var type=entry.type;
+  var list=(settings.nicknames||[]).filter(Boolean);
+  var others=history.filter(function(h){return h!==entry;});
+  if(settings.pinned && list.indexOf(settings.pinned)>=0) entry.nickname=settings.pinned;
+  else if(list.indexOf(entry.nickname)<0) entry.nickname=pickNickname(settings,others,entry.date,type,rng);
+  if(settings.signoffMode==='fixed') entry.signoff=pickSignoff(settings,others,entry.date,rng);
+  else if((settings.signoffs||[]).indexOf(entry.signoff)<0) entry.signoff=pickSignoff(settings,others,entry.date,rng);
+  var opts=generateOptions({settings:settings,history:history,type:type,nickname:entry.nickname,signoff:entry.signoff,rng:rng});
+  entry.rounds.push(opts.map(function(o){return {id:o.id,text:o.text,cat:o.cat};}));
+  return opts.length;
+}
+/* ===== Babysitter: storage + UI ===== */
+var mem = {};
+function lsGet(k){try{return window.localStorage.getItem(k);}catch(e){return mem[k]||null;}}
+function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){mem[k]=v;}}
+
+var state = null;
+var view = 'today';
+var openSections = {};
+var rng = Math.random;
+
+function loadState(){
+  var raw=lsGet(STORE_KEY), st=null;
+  try{ st = raw?JSON.parse(raw):null; }catch(e){ st=null; }
+  var d=defaultSettings();
+  var s=Object.assign({}, d, (st&&st.settings)||{});
+  if(!Array.isArray(s.nicknames)||!s.nicknames.length) s.nicknames=d.nicknames;
+  if(!Array.isArray(s.signoffs)||!s.signoffs.length) s.signoffs=d.signoffs;
+  if(!Array.isArray(s.swaps)) s.swaps=d.swaps;
+  if(!Array.isArray(s.slang)) s.slang=d.slang;
+  if(!Array.isArray(s.blocked)) s.blocked=[];
+  if(!Array.isArray(s.customLeads)) s.customLeads=[];
+  if(!s.rel||typeof s.rel!=='object') s.rel=d.rel;
+  return {settings:s, history:(st&&Array.isArray(st.history))?st.history:[]};
+}
+function save(){ lsSet(STORE_KEY, JSON.stringify(state)); }
+function S(){return state.settings;}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function U(s){return applySwaps(tpl(s,S()),S().swaps,'ui');}
+function T(s){return esc(U(s));}
+function toast(msg){
+  var el=document.getElementById('toast'); el.textContent=U(msg); el.className='show';
+  clearTimeout(toast._t); toast._t=setTimeout(function(){el.className='';},2200);
+}
+function todayEntry(){
+  var ymd=etParts(new Date()).ymd;
+  var e=state.history.filter(function(x){return x.date===ymd;})[0];
+  if(!e){ e=makeEntry(S(),state.history,ymd,rng); state.history.push(e); save(); }
+  return e;
+}
+function copyText(text){
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+    var ok=false; try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fallback();});
+  }
+  return Promise.resolve(fallback());
+}
+function lines(v){return String(v).split(/\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function words(v){return String(v).split(/[\n,]/).map(function(x){return x.trim().toLowerCase();}).filter(Boolean);}
+function currentText(e,r,i){return e.rounds[r][i].text;}
+
+/* ---------- views ---------- */
+function renderToday(){
+  var e=todayEntry();
+  var now=etParts(new Date());
+  var sent=!!e.picked;
+  var num=normalizeNumber(S().number);
+  var h='';
+  if(!sent && now.hour>=15){
+    h+='<div class="banner"><b>'+T('Heads up: it\'s past 3 PM.')+'</b> '+T('Time to check in with your {kid}. Pick one below, then you press send yourself.')+'</div>';
+  } else if(!sent){
+    h+='<div class="note">'+T('Check-in time is 3 PM Eastern. Open this page then, or turn on reminders in Settings.')+'</div>';
+  } else {
+    h+='<div class="banner ok"><b>'+T('Thank you. Marked as sent.')+'</b> '+T('Today\'s check-in is done.')+'<div class="fine">'+esc(e.picked.text)+'</div></div>';
+  }
+  if(!num) h+='<div class="banner warn">'+T('{Their} number isn\'t set yet. Add it under Settings, Contact, so the text button works.')+' <button class="link" data-act="goSettings">'+T('Open settings')+'</button></div>';
+  h+='<div class="dayhead"><div class="date">'+esc(prettyDate(e.date))+'</div><span class="chip '+e.type+'">'+(e.type==='joke'?'JOKE DAY':'WISDOM DAY')+'</span></div>';
+  h+='<div class="card personal"><div class="eyebrow">'+T('For you, not for {them}')+'</div><p>'+T(e.personal)+'</p></div>';
+  h+='<div class="card why"><div class="eyebrow">'+T('Why it matters')+' &middot; '+T(WHY_LABELS[e.why.a]||'')+'</div><p>'+T(e.why.text)+'</p></div>';
+  var r=e.rounds.length-1, round=e.rounds[r];
+  h+='<h2>'+T('Five options')+' <small>'+(e.type==='joke'?'jokes':'words of wisdom')+' &middot; set '+(r+1)+'</small></h2>';
+  if(!round.length) h+='<div class="note">'+T('Not enough content left that passes your blocked words. Loosen the blocked list in My voice.')+'</div>';
+  round.forEach(function(o,i){
+    var isPick=e.picked && e.picked.round===r && e.picked.idx===i;
+    var link=smsLink(S().number,o.text);
+    h+='<div class="card opt'+(isPick?' picked':'')+'" data-r="'+r+'" data-i="'+i+'">';
+    h+='<div class="optlabel">Option '+(i+1)+' <span>'+(o.cat==='S'?'short':o.cat==='M'?'medium':'longer')+'</span>'+(isPick?' <b class="tick">&#10003; '+T('Sent')+'</b>':'')+'</div>';
+    h+='<textarea rows="'+Math.max(3,Math.ceil(o.text.length/34))+'" data-act="edit" aria-label="Draft '+(i+1)+'">'+esc(o.text)+'</textarea>';
+    h+='<div class="btns">';
+    h+= link ? '<a class="btn primary" data-act="sms" href="'+esc(link)+'">'+T('Text {them}')+'</a>' : '<a class="btn primary" data-act="needNumber" href="#">'+T('Text {them}')+'</a>';
+    h+='<button class="btn" data-act="copy">Copy</button>';
+    h+= isPick ? '<button class="btn" data-act="unsent">Undo sent</button>' : '<button class="btn" data-act="sent">I sent this one</button>';
+    h+='</div></div>';
+  });
+  h+='<button class="btn big" data-act="regen">Regenerate five fresh ones</button>';
+  h+='<p class="fine">'+T('This app only builds the draft. It never sends anything. You press send in Messages yourself.')+'</p>';
+  return h;
+}
+
+function renderHistory(){
+  var list=state.history.slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  var h='<h2>History</h2><div class="btns"><button class="btn" data-act="export">Export</button><button class="btn" data-act="copyExport">Copy export</button><button class="btn danger" data-act="clearHistory">Clear history</button></div>';
+  h+='<p class="fine">'+T('Clearing history also resets the no-repeat memory.')+'</p>';
+  if(!list.length) h+='<div class="note">Nothing here yet.</div>';
+  list.forEach(function(e){
+    h+='<div class="card hist"><div class="dayhead"><div class="date">'+esc(e.date)+'</div><span class="chip '+e.type+'">'+(e.type==='joke'?'JOKE':'WISDOM')+'</span></div>';
+    h+='<div class="meta">Nickname: <b>'+esc(e.nickname)+'</b> &middot; Sign-off: <b>'+esc(e.signoff)+'</b> &middot; '+(e.picked?'<span class="okc">Sent: option '+(e.picked.idx+1)+(e.rounds.length>1?' of set '+(e.picked.round+1):'')+'</span>':'<span class="dim">Not marked sent</span>')+'</div>';
+    e.rounds.forEach(function(round,ri){
+      if(e.rounds.length>1) h+='<div class="setlabel">Set '+(ri+1)+'</div>';
+      round.forEach(function(o,i){
+        var p=e.picked && e.picked.round===ri && e.picked.idx===i;
+        h+='<div class="hopt'+(p?' picked':'')+'"><span class="n">'+(i+1)+'</span> '+esc(o.text)+(p?' <b class="tick">&#10003; picked'+(e.picked.text!==o.text?' (edited: '+esc(e.picked.text)+')':'')+'</b>':'')+'</div>';
+      });
+    });
+    h+='</div>';
+  });
+  return h;
+}
+
+function sect(id,title,inner){
+  return '<details class="sect" data-sec="'+id+'"'+(openSections[id]?' open':'')+'><summary>'+title+'</summary><div class="sbody">'+inner+'</div></details>';
+}
+function renderSettings(){
+  var s=S(), h='<h2>Settings</h2>';
+  h+=sect('about','About '+esc(relProfile(s).word)+' and you',relControls('r'));
+  // contact
+  var n=normalizeNumber(s.number);
+  var contact='<label class="lbl" for="num">'+T('{Kid}\'s phone number')+'</label><input id="num" type="tel" inputmode="tel" autocomplete="off" placeholder="Mobile number" value="'+esc(s.number)+'" data-act="setNumber">';
+  contact+='<div class="fine">'+(n?'Texts will go to <b>'+esc(n)+'</b>. ':'Not set yet. ')+T('It\'s stored only on this phone. Nothing is hard-coded and nothing is uploaded.')+'</div>';
+  contact+='<div class="fine">'+(n?'Texts will go to <b>'+esc(n)+'</b>. ':'Not set yet. ')+T('It\'s stored only on this phone. Nothing is hard-coded and nothing is uploaded.')+'</div>';
+  if(navigator.contacts && navigator.contacts.select) contact+='<button class="btn" data-act="pickContact">Pick from my contacts</button>';
+  h+=sect('contact',T('Contact'),contact);
+  // nicknames
+  var nk='<div class="fine">'+T('One is picked each day by the day\'s vibe. None repeats within 3 days. Star one to always use it.')+'</div>';
+  s.nicknames.forEach(function(name,i){
+    nk+='<div class="row"><button class="icon'+(s.pinned===name?' on':'')+'" data-act="pinNick" data-i="'+i+'" title="Always use this one" aria-label="Pin">&#9733;</button>'+
+      '<input data-act="renameNick" data-i="'+i+'" value="'+esc(name)+'">'+
+      '<button class="icon" data-act="nickUp" data-i="'+i+'" aria-label="Move up">&#9650;</button>'+
+      '<button class="icon" data-act="nickDown" data-i="'+i+'" aria-label="Move down">&#9660;</button>'+
+      '<button class="icon del" data-act="delNick" data-i="'+i+'" aria-label="Remove">&#10005;</button></div>';
+  });
+  nk+='<div class="row"><input id="newNick" placeholder="Add a nickname"><button class="btn" data-act="addNick">Add</button></div>';
+  nk+='<div class="fine">'+(s.pinned?'Rotation is off. Always using <b>'+esc(s.pinned)+'</b>. ':'Rotation is on. ')+(s.pinned?'<button class="link" data-act="unpin">Turn rotation back on</button>':'')+'</div>';
+  nk+='<button class="btn" data-act="resetNicks">Restore default nicknames</button>';
+  h+=sect('nicks','Nicknames',nk);
+  // signoffs
+  var so='<div class="seg"><button class="'+(s.signoffMode==='rotate'?'on':'')+'" data-act="soMode" data-v="rotate">Rotate</button><button class="'+(s.signoffMode==='fixed'?'on':'')+'" data-act="soMode" data-v="fixed">Always the same</button></div>';
+  s.signoffs.forEach(function(x,i){
+    so+='<div class="row">'+(s.signoffMode==='fixed'?'<button class="icon'+(s.fixedSignoff===x?' on':'')+'" data-act="soFix" data-i="'+i+'" aria-label="Use this one">&#9679;</button>':'')+
+      '<input data-act="renameSo" data-i="'+i+'" value="'+esc(x)+'"><button class="icon del" data-act="delSo" data-i="'+i+'" aria-label="Remove">&#10005;</button></div>';
+  });
+  so+='<div class="row"><input id="newSo" placeholder="Add your own sign-off"><button class="btn" data-act="addSo">Add</button></div>';
+  so+='<button class="btn" data-act="resetSo">Restore default sign-offs</button>';
+  h+=sect('signoffs','Sign-offs',so);
+  // voice
+  var v='<label class="lbl" for="tone">Tone</label><select id="tone" data-act="setTone">';
+  Object.keys(TONES).forEach(function(k){v+='<option value="'+k+'"'+(s.tone===k?' selected':'')+'>'+esc(TONES[k].label)+'</option>';});
+  v+='</select>';
+  if(s.tone==='custom') v+='<label class="lbl" for="leads">My lead-ins <small>(one per line, used before the joke or wisdom)</small></label><textarea id="leads" rows="4" data-act="setLeads" placeholder="Check this one out:&#10;Real quick:">'+esc(s.customLeads.join('\n'))+'</textarea>';
+  else v+='<div class="fine">Lead-ins this tone uses: '+esc(leadsFor(s,'joke').concat(leadsFor(s,'wisdom')).map(function(x){return tpl(x,s);}).join(' | '))+'</div>';
+  v+='<label class="lbl" for="slang">My slang and phrases <small>(one per line, sprinkled in sometimes)</small></label><textarea id="slang" rows="4" data-act="setSlang" placeholder="Words or phrases you like to use">'+esc(s.slang.join('\n'))+'</textarea>';
+  v+='<label class="lbl" for="freq">How often to sprinkle them</label><select id="freq" data-act="setFreq">'+['off','some','lots'].map(function(k){return '<option value="'+k+'"'+(s.slangFreq===k?' selected':'')+'>'+({off:'Never',some:'Now and then',lots:'A lot'})[k]+'</option>';}).join('')+'</select>';
+  v+='<label class="lbl" for="blk">Words I never want used <small>(commas or new lines; drafts containing them are skipped)</small></label><textarea id="blk" rows="2" data-act="setBlocked">'+esc(s.blocked.join(', '))+'</textarea>';
+  v+='<div class="fine">Always blocked, can\'t be removed (heavy topics): <span class="chips">'+HEAVY.filter(function(x,i,a){return a.indexOf(x)===i;}).map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</span></div>';
+  v+='<div class="lbl">Word swaps <small>(replace a word everywhere you check)</small></div>';
+  s.swaps.forEach(function(w,i){
+    v+='<div class="swap"><div class="row"><input data-act="swapFrom" data-i="'+i+'" value="'+esc(w.from)+'" aria-label="Replace"><span class="arrow">&rarr;</span><input data-act="swapTo" data-i="'+i+'" value="'+esc(w.to)+'" aria-label="With"><button class="icon del" data-act="delSwap" data-i="'+i+'" aria-label="Remove">&#10005;</button></div>'+
+      '<label class="chk"><input type="checkbox" data-act="swapUi" data-i="'+i+'"'+(w.ui?' checked':'')+'> In the app\'s own messages</label> <label class="chk"><input type="checkbox" data-act="swapDr" data-i="'+i+'"'+(w.drafts?' checked':'')+'> '+T('In drafts to {them}')+'</label></div>';
+  });
+  v+='<div class="row"><input id="swFrom" placeholder="Replace this"><span class="arrow">&rarr;</span><input id="swTo" placeholder="With this"><button class="btn" data-act="addSwap">Add</button></div>';
+  v+='<label class="lbl" for="samples">Texts I\'ve written <small>(paste a few)</small></label><textarea id="samples" rows="5" data-act="setSamples" placeholder="Paste a few texts you\'ve sent so the style can be matched later.">'+esc(s.samples)+'</textarea><div class="fine">Saved on this phone only. Right now they\'re stored for future AI style matching. They don\'t change the drafts yet.</div>';
+  v+='<button class="btn" data-act="resetVoice">Restore default voice</button>';
+  h+=sect('voice','My voice',v);
+  // reminder
+  var perm=(typeof Notification!=='undefined')?Notification.permission:'unsupported';
+  var rm='<div class="fine">'+T('Reminder time is 3:00 PM Eastern every day. While this page is open (or after you add it to your Home Screen) it shows a banner and, if allowed, a notification.')+'</div>';
+  rm+='<div class="fine">Notification permission: <b>'+esc(perm)+'</b></div>';
+  if(perm==='unsupported') rm+='<div class="fine">This browser can\'t show notifications. The banner on Today still works.</div>';
+  else rm+='<button class="btn" data-act="notifOn">'+(perm==='granted'?'Send a test notification':'Allow notifications')+'</button>';
+  h+=sect('reminder','3 PM reminder',rm);
+  // data
+  var d='<button class="btn" data-act="export">Export everything</button><button class="btn danger" data-act="resetAll">Erase all data on this phone</button><div class="fine">All data lives in this browser\'s local storage. No account, no server, no tracking.</div>';
+  h+=sect('data','Your data',d);
+  return h;
+}
+
+function renderHelp(){
+  return tpl('<h2>Help</h2>'+
+  '<div class="card help"><h3>How a day works</h3><p>Every day is a joke day or a wisdom day, alternating. You get a line just for you, a reason it matters, and five drafts to send to your {kid}. Edit one if you want, tap <b>Text {them}</b> to open Messages with it filled in, then press send yourself. Tap <b>I sent this one</b> to log it.</p>'+
+  '<h3>If the Text button does nothing</h3><p>Some browsers block text links inside other apps. Use <b>Copy</b>, open Messages, and paste. You can also open this file straight in Safari or Chrome.</p>'+
+  '<h3>Reminders at 3 PM</h3><p>Web pages can only remind you while they\'re open. If it\'s after 3 PM Eastern and you haven\'t marked a text as sent, you\'ll see a banner. With notifications allowed and the page open, it also pops one at 3 PM. True background notifications need the app added to your Home Screen as a web app or wrapped as a native app. Until then, set a daily 3 PM alarm on your phone as a backup.</p>'+
+  '<h3>Add to Home Screen</h3><p>iPhone: Share, then Add to Home Screen. Android: browser menu, then Add to Home screen or Install app. Your data stays in the browser it was saved in, so always open it the same way.</p>'+
+  '<h3>Who is this for?</h3><p>Under Settings, About, you can change whether this is your son, your daughter, or someone else, plus the pronouns and whether you are Dad, Mom or something else (grandma, uncle...). Drafts, nicknames and the lines for you all follow that choice.</p>'+
+  '<h3>Never repeats</h3><p>Each joke and wisdom line is used once before any come back. The app keeps a history so it knows. Nicknames never repeat within 3 days.</p>'+
+  '<h3>Heavy topics</h3><p>Drafts never include heavy topics. That guard is always on and you can\'t remove it. You can add your own blocked words in My voice.</p>'+
+  '<h3>Privacy</h3><p>Everything is stored only in this browser on this phone. Nothing goes online, and there are no accounts. Clearing your browser data erases it, so use Export now and then.</p></div>', S());
+}
+
+/* ---------- relationship controls (setup + settings) ---------- */
+var setupDraft={kind:'',word:'',pron:'they',me:'',meWord:'',number:''};
+function relControls(p){
+  // p = 'r' (settings, live) or 's' (first-run setup, draft)
+  var d = p==='r' ? {kind:S().rel.kind,word:S().rel.word,pron:S().rel.pron||'they',me:S().me||'',meWord:S().meWord||''} : setupDraft;
+  var h='<div class="lbl">Who are you checking in on?</div><div class="seg big3">';
+  [['daughter','My daughter'],['son','My son'],['other','Someone else']].forEach(function(k){h+='<button class="'+(d.kind===k[0]?'on':'')+'" data-act="'+p+'Kind" data-v="'+k[0]+'">'+k[1]+'</button>';});
+  h+='</div>';
+  if(d.kind==='other'){
+    h+='<label class="lbl" for="'+p+'word">What do you call them? <small>(niece, grandson, nephew, kid...)</small></label><input id="'+p+'word" data-act="'+p+'Word" value="'+esc(d.word)+'" placeholder="kid">';
+    h+='<div class="lbl">Pronouns</div><div class="seg">';
+    [['he','he / him'],['she','she / her'],['they','they / them']].forEach(function(k){h+='<button class="'+(d.pron===k[0]?'on':'')+'" data-act="'+p+'Pron" data-v="'+k[0]+'">'+k[1]+'</button>';});
+    h+='</div>';
+  }
+  h+='<div class="lbl">And you are their... <small>(for lines like "word from your old man")</small></div><div class="seg">';
+  [['dad','Dad'],['mom','Mom'],['other','Someone else']].forEach(function(k){h+='<button class="'+(d.me===k[0]?'on':'')+'" data-act="'+p+'Me" data-v="'+k[0]+'">'+k[1]+'</button>';});
+  h+='</div>';
+  if(d.me==='other') h+='<label class="lbl" for="'+p+'meword">What are you to them? <small>(grandma, uncle, aunt, mentor...)</small></label><input id="'+p+'meword" data-act="'+p+'MeWord" value="'+esc(d.meWord)+'" placeholder="grandma">';
+  return h;
+}
+function renderSetup(){
+  var h='<div class="card setup"><h2 style="margin-top:4px">Welcome</h2><p>Each day Babysitter hands you a ready-to-send text for someone you love: a joke one day, a bit of wisdom the next. You edit it and send it yourself. Nothing is ever sent for you, and everything stays on this phone.</p></div>';
+  h+='<div class="card">'+relControls('s');
+  h+='<label class="lbl" for="snum">Their phone number <small>(optional, you can add it later in Settings)</small></label><input id="snum" type="tel" inputmode="tel" autocomplete="off" placeholder="Mobile number" data-act="sNum" value="'+esc(setupDraft.number)+'">';
+  h+='<div class="fine">Stored only on this phone. It\'s used to open Messages with the draft ready.</div></div>';
+  h+='<button class="btn primary big" data-act="sGo">Start</button>';
+  return h;
+}
+function refreshTodayAfterChange(){
+  var ymd=etParts(new Date()).ymd, e=state.history.filter(function(x){return x.date===ymd;})[0];
+  if(e && !e.picked){ regenerate(S(),state.history,e,rng); }
+}
+function changeRel(newRel){
+  var s=S();
+  var res=applyRelationship(s,newRel,function(nd){return confirm('Switch the nicknames to the new defaults ('+nd.join(', ')+')? Your current list will be replaced. Cancel keeps your list.');});
+  save(); if(s.setupDone) refreshTodayAfterChange(); save(); render();
+  toast(res==='switched'?'Okay, nicknames switched to the new defaults.':res==='kept'?'Okay, kept your nicknames.':'Okay, saved.');
+}
+
+function render(){
+  var app=document.getElementById('app');
+  if(!S().setupDone) view='setup';
+  var html = view==='setup'?renderSetup():view==='today'?renderToday():view==='history'?renderHistory():view==='settings'?renderSettings():renderHelp();
+  app.innerHTML=html;
+  document.getElementById('sub').textContent=U('daily check-in with my {kid}');
+  document.getElementById('navbar').style.display = view==='setup' ? 'none' : 'flex';
+  var tabs=document.querySelectorAll('nav button');
+  for(var i=0;i<tabs.length;i++) tabs[i].className=(tabs[i].getAttribute('data-view')===view)?'on':'';
+}
+function go(v){view=v;render();window.scrollTo(0,0);}
+
+/* ---------- export ---------- */
+function exportJSON(){return JSON.stringify({exportedAt:new Date().toISOString(),app:'Babysitter',settings:Object.assign({},S(),{number:S().number?'(set)':''}),history:state.history},null,2);}
+function download(){
+  var blob=new Blob([exportJSON()],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='babysitter-export-'+etParts(new Date()).ymd+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+
+/* ---------- events ---------- */
+function onClick(ev){
+  var el=ev.target.closest('[data-act]'); if(!el) return;
+  var act=el.getAttribute('data-act'), i=parseInt(el.getAttribute('data-i'),10), s=S();
+  var card=el.closest('.opt'), r=card?+card.getAttribute('data-r'):0, oi=card?+card.getAttribute('data-i'):0;
+  var e;
+  switch(act){
+    case 'sms': var ta=card.querySelector('textarea'); el.setAttribute('href',smsLink(s.number,ta.value)); return; // let the link open
+    case 'needNumber': ev.preventDefault(); toast('Okay, add {their} number first.'); openSections.contact=true; go('settings'); return;
+    case 'goSettings': openSections.contact=true; go('settings'); return;
+    case 'copy': ev.preventDefault(); copyText(card.querySelector('textarea').value).then(function(ok){toast(ok?'Okay, copied. Paste it in Messages.':'Couldn\'t copy. Press and hold the text, then copy.');}); return;
+    case 'sent': e=todayEntry(); e.picked={round:r,idx:oi,text:card.querySelector('textarea').value,at:new Date().toISOString()}; save(); render(); toast('Thank you. Marked as sent.'); return;
+    case 'unsent': e=todayEntry(); e.picked=null; save(); render(); toast('Okay, unmarked.'); return;
+    case 'regen': e=todayEntry(); var n=regenerate(s,state.history,e,rng); save(); render(); window.scrollTo(0,0); toast(n<5?'Only '+n+' fresh ones passed your filters.':'Okay, five fresh ones.'); return;
+    case 'sKind': setupDraft.kind=el.getAttribute('data-v'); render(); return;
+    case 'sPron': setupDraft.pron=el.getAttribute('data-v'); render(); return;
+    case 'sMe': setupDraft.me=el.getAttribute('data-v'); render(); return;
+    case 'sGo':
+      var wEl=document.getElementById('sword'); if(wEl) setupDraft.word=wEl.value.trim();
+      setupDraft.number=document.getElementById('snum').value.trim();
+      var mwEl=document.getElementById('smeword'); if(mwEl) setupDraft.meWord=mwEl.value.trim();
+      if(!setupDraft.kind){toast('Pick who you\'re checking in on first.');return;}
+      if(!setupDraft.me || (setupDraft.me==='other'&&!setupDraft.meWord)){toast('Tell me what you are to them: Dad, Mom, or type it in.');return;}
+      if(setupDraft.number && !normalizeNumber(setupDraft.number)){toast('That number doesn\'t look right. Use 10 digits, or leave it blank.');return;}
+      s.rel={kind:setupDraft.kind,word:setupDraft.kind==='other'?(setupDraft.word||'kid'):'',pron:setupDraft.pron};
+      s.me=setupDraft.me; s.meWord=setupDraft.me==='other'?setupDraft.meWord:''; s.number=setupDraft.number; s.nicknames=defaultNicksFor(setupDraft.kind); s.pinned=''; s.setupDone=true;
+      save(); view='today'; render(); window.scrollTo(0,0); toast('All set. Here\'s today\'s check-in.'); return;
+    case 'rKind': var nk=el.getAttribute('data-v'); changeRel({kind:nk,word:nk==='other'?(s.rel.word||''):'',pron:s.rel.pron||'they'}); return;
+    case 'rPron': changeRel({kind:'other',word:s.rel.word,pron:el.getAttribute('data-v')}); return;
+    case 'rMe': s.me=el.getAttribute('data-v'); if(s.me!=='other') s.meWord=''; save(); if(s.setupDone) refreshTodayAfterChange(); save(); render(); return;
+    case 'export': download(); toast('Okay, export downloaded.'); return;
+    case 'copyExport': copyText(exportJSON()).then(function(ok){toast(ok?'Okay, export copied.':'Couldn\'t copy. Use Export instead.');}); return;
+    case 'clearHistory': if(confirm('Clear all history? This also resets the no-repeat memory.')){state.history=[];save();render();toast('Okay, history cleared.');} return;
+    case 'resetAll': if(confirm('Erase everything on this phone, including settings and the phone number?')){state=loadFresh();save();render();toast('Okay, all erased.');} return;
+    case 'pinNick': s.pinned = (s.pinned===s.nicknames[i])?'':s.nicknames[i]; save(); render(); return;
+    case 'unpin': s.pinned=''; save(); render(); return;
+    case 'nickUp': if(i>0){var t=s.nicknames[i];s.nicknames[i]=s.nicknames[i-1];s.nicknames[i-1]=t;save();render();} return;
+    case 'nickDown': if(i<s.nicknames.length-1){var t2=s.nicknames[i];s.nicknames[i]=s.nicknames[i+1];s.nicknames[i+1]=t2;save();render();} return;
+    case 'delNick': if(s.nicknames.length<=1){toast('Keep at least one nickname.');return;} if(s.pinned===s.nicknames[i]) s.pinned=''; s.nicknames.splice(i,1); save(); render(); return;
+    case 'addNick': var nv=document.getElementById('newNick').value.trim(); if(!nv) return; if(findBlocked(nv,s)){toast('That one has a blocked word.');return;} if(s.nicknames.some(function(x){return x.toLowerCase()===nv.toLowerCase();})){toast('Already on the list.');return;} s.nicknames.push(nv); save(); render(); return;
+    case 'resetNicks': s.nicknames=defaultNicksFor(relProfile(s).kind); s.pinned=''; save(); render(); return;
+    case 'soMode': s.signoffMode=el.getAttribute('data-v'); save(); render(); return;
+    case 'soFix': s.fixedSignoff=s.signoffs[i]; save(); render(); return;
+    case 'delSo': if(s.signoffs.length<=1){toast('Keep at least one sign-off.');return;} s.signoffs.splice(i,1); if(s.signoffs.indexOf(s.fixedSignoff)<0) s.fixedSignoff=s.signoffs[0]; save(); render(); return;
+    case 'addSo': var sv=document.getElementById('newSo').value.trim(); if(!sv) return; if(findBlocked(sv,s)){toast('That one has a blocked word.');return;} s.signoffs.push(sv); save(); render(); return;
+    case 'resetSo': s.signoffs=DEFAULT_SIGNOFFS.slice(); s.fixedSignoff=s.signoffs[0]; save(); render(); return;
+    case 'delSwap': s.swaps.splice(i,1); save(); render(); return;
+    case 'addSwap': var f=document.getElementById('swFrom').value.trim(), t3=document.getElementById('swTo').value.trim(); if(!f||!t3){toast('Fill in both boxes.');return;} s.swaps.push({from:f,to:t3,ui:true,drafts:true}); save(); render(); return;
+    case 'resetVoice': var d=defaultSettings(); s.tone=d.tone; s.customLeads=[]; s.slang=d.slang; s.slangFreq=d.slangFreq; s.blocked=[]; s.swaps=d.swaps; save(); render(); toast('Okay, default voice back.'); return;
+    case 'pickContact':
+      navigator.contacts.select(['tel'],{multiple:false}).then(function(res){ if(res&&res[0]&&res[0].tel&&res[0].tel[0]){s.number=res[0].tel[0];save();render();toast('Okay, number saved.');}}).catch(function(){}); return;
+    case 'notifOn':
+      if(typeof Notification==='undefined') return;
+      if(Notification.permission==='granted'){ fireNotification(true); return; }
+      Notification.requestPermission().then(function(p){ s.notifOn=(p==='granted'); save(); render(); toast(p==='granted'?'Okay, reminders on.':'Notifications weren\'t allowed.'); }); return;
+  }
+}
+function onChange(ev){
+  var el=ev.target.closest('[data-act]'); if(!el) return;
+  var act=el.getAttribute('data-act'), i=parseInt(el.getAttribute('data-i'),10), s=S(), v=el.value;
+  switch(act){
+    case 'sNum': setupDraft.number=v.trim(); return;
+    case 'sMeWord': setupDraft.meWord=v.trim(); return;
+    case 'rMeWord': s.meWord=v.trim(); save(); if(s.setupDone) refreshTodayAfterChange(); save(); render(); return;
+    case 'sWord': setupDraft.word=v.trim(); return;
+    case 'rWord': changeRel({kind:'other',word:v.trim(),pron:s.rel.pron||'they'}); return;
+    case 'setNumber': s.number=v.trim(); save(); render(); toast(normalizeNumber(s.number)?'Okay, number saved.':(s.number?'That number doesn\'t look right. Use 10 digits.':'Number cleared.')); return;
+    case 'renameNick': v=v.trim(); if(!v||findBlocked(v,s)){render();return;} if(s.pinned===s.nicknames[i]) s.pinned=v; s.nicknames[i]=v; save(); render(); return;
+    case 'renameSo': v=v.trim(); if(!v||findBlocked(v,s)){render();return;} if(s.fixedSignoff===s.signoffs[i]) s.fixedSignoff=v; s.signoffs[i]=v; save(); render(); return;
+    case 'setTone': s.tone=v; save(); render(); return;
+    case 'setLeads': s.customLeads=lines(v).filter(function(x){return !findBlocked(x,s);}); save(); render(); return;
+    case 'setSlang': s.slang=lines(v).filter(function(x){return !findBlocked(x,s);}); save(); render(); return;
+    case 'setFreq': s.slangFreq=v; save(); return;
+    case 'setBlocked': s.blocked=words(v); save(); render(); return;
+    case 'swapFrom': s.swaps[i].from=v.trim(); save(); return;
+    case 'swapTo': s.swaps[i].to=v.trim(); save(); return;
+    case 'swapUi': s.swaps[i].ui=el.checked; save(); render(); return;
+    case 'swapDr': s.swaps[i].drafts=el.checked; save(); return;
+    case 'setSamples': s.samples=v; save(); toast('Okay, saved.'); return;
+  }
+}
+function onInput(ev){
+  var el=ev.target; if(el.getAttribute('data-act')!=='edit') return;
+  var card=el.closest('.opt'), r=+card.getAttribute('data-r'), i=+card.getAttribute('data-i');
+  var e=todayEntry(); if(!e.rounds[r]||!e.rounds[r][i]) return; e.rounds[r][i].text=el.value;
+  if(e.picked && e.picked.round===r && e.picked.idx===i) e.picked.text=el.value;
+  var a=card.querySelector('a[data-act="sms"]'); if(a) a.setAttribute('href',smsLink(S().number,el.value));
+  save();
+}
+
+/* ---------- reminder ---------- */
+function fireNotification(test){
+  var body=U('Time to check in with your {kid}. Open Babysitter, pick one, and send it yourself.');
+  var title=U('Heads up: check in with your {kid}');
+  if(typeof Notification==='undefined' || Notification.permission!=='granted') return false;
+  try{
+    var n=new Notification(title,{body:body,tag:'babysitter-3pm'});
+    n.onclick=function(){window.focus();go('today');n.close();};
+    if(test) toast('Okay, test sent.');
+    return true;
+  }catch(e){ if(test) toast('This browser blocked it.'); return false; }
+}
+function checkReminder(){
+  if(!S().setupDone) return;
+  var now=etParts(new Date()), s=S();
+  var e=state.history.filter(function(x){return x.date===now.ymd;})[0];
+  var sent=e&&e.picked;
+  if(now.hour>=15 && !sent && s.lastNotified!==now.ymd){
+    s.lastNotified=now.ymd; save();
+    if(s.notifOn || (typeof Notification!=='undefined' && Notification.permission==='granted')) fireNotification(false);
+    if(view==='today') render();
+  }
+}
+
+function loadFresh(){return {settings:defaultSettings(),history:[]};}
+
+function init(){
+  state=loadState();
+  view=state.settings.setupDone?'today':'setup';
+  document.addEventListener('click',onClick);
+  document.addEventListener('change',onChange);
+  document.addEventListener('input',onInput);
+  document.addEventListener('toggle',function(ev){var d=ev.target; if(d&&d.getAttribute&&d.getAttribute('data-sec')) openSections[d.getAttribute('data-sec')]=d.open;},true);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ checkReminder(); if(view==='today'||view==='history') render(); } });
+  var nav=document.querySelectorAll('nav button');
+  for(var i=0;i<nav.length;i++) nav[i].addEventListener('click',function(ev){go(ev.currentTarget.getAttribute('data-view'));});
+  render();
+  checkReminder();
+  setInterval(checkReminder,30000);
+}
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+}
+if (typeof globalThis.__BABYSITTER_TEST__ !== 'undefined') {
+  globalThis.__BABYSITTER_TEST__.core = {tpl:tpl,relProfile:relProfile,meProfile:meProfile,applyRelationship:applyRelationship,defaultNicksFor:defaultNicksFor,NICKS:NICKS,WHY_LABELS:WHY_LABELS,JOKES:JOKES,WISDOM:WISDOM,PERSONAL:PERSONAL,WHY:WHY,HEAVY:HEAVY,defaultSettings:defaultSettings,etParts:etParts,dayType:dayType,dayNum:dayNum,makeEntry:makeEntry,regenerate:regenerate,generateOptions:generateOptions,pickNickname:pickNickname,pickSignoff:pickSignoff,smsLink:smsLink,normalizeNumber:normalizeNumber,applySwaps:applySwaps,findBlocked:findBlocked,buildDraft:buildDraft,TONES:TONES};
+}
+
+</script>
+</body>
+</html>

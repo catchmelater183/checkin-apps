@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Patience">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhklEQVR4nO3c3Y3TQBiG0YC2BOCKDiiLuiiLKmiCC6QVQrxZr+f3s8+5jpxk5smMN+v4w6cvXx/wPx9XvwD2JQ4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9LHzuXz++LXz2Qj5//7nkeT/M/yG1Jk6bXMm8ODTR0ZxKZsQhi0FGJzL8hFQZ44we27FxKGO0oSM8aluRxWQjtpghK4cy5hsx5v3jUMYq3Ue+cxzKWKvv+Pv6nKhnHJaNHXSchW5xKGMfveaiTxzK2E2XGXHOQdQhDsvGntrnxcpBJA6i1jjsKTtrnB0rB5E4iJrisKfsr2WOrBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEG08vbWjf65RVrjpfA7H22VprsJrnrPT+6cd+Il7Xy0Lk7faLDetvL8rb53IHY+2nLF4jgyvsfnYOej7aBSHNeY9UJ9VIqDycrEcaWTiSqLR5k4mE8cROIgEgdRmTje+/Xi88fvfLR9lImD+SrFcfwDd+SROx9tE5XieNSf9UJlPMrF8ah8MlGrjEfRf9n/sfMVGFtdz3H6C9nCcXDQja7nYBpxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYOoKY4qtxK4s5Y5snIQiYOoNQ47y84aZ8fKQSQOog5x2Fn21D4vVg6iPnFYPHbTZUa6rRz62Eevuei5rehjBx1nwTkHUec4LB5r9R3//iuHPlbpPvJDthV9zDdizJtu+/Qm94WaYNxHcewJqSVktKEjPPyvFX2MM3psx24rf7PFdDTnIzcvjlcqOW3yMrwgjlcqOWjV1rwyjjeNrsf50HP3/fpcGW+6aRzKOOKOcSjjoNvFoYzjXla/gHlk8V53WTmUccIt4lDGOdePQxmnXTwOZbS4chzKaHTZOJTR7ppxKKOLC8ahjF6uFocyOrpUHMro6zpxKKO7i8ShjBGuEIcyBikfhzLGqR2HMoaqej2HLCYouXIoY456cShjmmJxKGOmSnEoY7IycShjvhpxKGOJAnEoY5Xd41DGQlv/yp61dl85WEgcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB9FvxUD28CVyyrEAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhklEQVR4nO3c3Y3TQBiG0YC2BOCKDiiLuiiLKmiCC6QVQrxZr+f3s8+5jpxk5smMN+v4w6cvXx/wPx9XvwD2JQ4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9LHzuXz++LXz2Qj5//7nkeT/M/yG1Jk6bXMm8ODTR0ZxKZsQhi0FGJzL8hFQZ44we27FxKGO0oSM8aluRxWQjtpghK4cy5hsx5v3jUMYq3Ue+cxzKWKvv+Pv6nKhnHJaNHXSchW5xKGMfveaiTxzK2E2XGXHOQdQhDsvGntrnxcpBJA6i1jjsKTtrnB0rB5E4iJrisKfsr2WOrBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEG08vbWjf65RVrjpfA7H22VprsJrnrPT+6cd+Il7Xy0Lk7faLDetvL8rb53IHY+2nLF4jgyvsfnYOej7aBSHNeY9UJ9VIqDycrEcaWTiSqLR5k4mE8cROIgEgdRmTje+/Xi88fvfLR9lImD+SrFcfwDd+SROx9tE5XieNSf9UJlPMrF8ah8MlGrjEfRf9n/sfMVGFtdz3H6C9nCcXDQja7nYBpxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYOoKY4qtxK4s5Y5snIQiYOoNQ47y84aZ8fKQSQOog5x2Fn21D4vVg6iPnFYPHbTZUa6rRz62Eevuei5rehjBx1nwTkHUec4LB5r9R3//iuHPlbpPvJDthV9zDdizJtu+/Qm94WaYNxHcewJqSVktKEjPPyvFX2MM3psx24rf7PFdDTnIzcvjlcqOW3yMrwgjlcqOWjV1rwyjjeNrsf50HP3/fpcGW+6aRzKOOKOcSjjoNvFoYzjXla/gHlk8V53WTmUccIt4lDGOdePQxmnXTwOZbS4chzKaHTZOJTR7ppxKKOLC8ahjF6uFocyOrpUHMro6zpxKKO7i8ShjBGuEIcyBikfhzLGqR2HMoaqej2HLCYouXIoY456cShjmmJxKGOmSnEoY7IycShjvhpxKGOJAnEoY5Xd41DGQlv/yp61dl85WEgcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB9FvxUD28CVyyrEAAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Patience%22%2C%22short_name%22%3A%22Patience%22%2C%22description%22%3A%22Honest%20daily%20reach-outs%20to%20the%20people%20who%20matter%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2314161c%22%2C%22theme_color%22%3A%22%2314161c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhklEQVR4nO3c3Y3TQBiG0YC2BOCKDiiLuiiLKmiCC6QVQrxZr%2Bf3s8%2B5jpxk5smMN%2Bv4w6cvXx/wPx9XvwD2JQ4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRC9LHzuXz%2B%2BLXz2Qj5//7nkeT/M/yG1Jk6bXMm8ODTR0ZxKZsQhi0FGJzL8hFQZ44we27FxKGO0oSM8aluRxWQjtpghK4cy5hsx5v3jUMYq3Ue%2BcxzKWKvv%2BPv6nKhnHJaNHXSchW5xKGMfveaiTxzK2E2XGXHOQdQhDsvGntrnxcpBJA6i1jjsKTtrnB0rB5E4iJrisKfsr2WOrBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEG08vbWjf65RVrjpfA7H22VprsJrnrPT%2B6cd%2BIl7Xy0Lk7faLDetvL8rb53IHY%2B2nLF4jgyvsfnYOej7aBSHNeY9UJ9VIqDycrEcaWTiSqLR5k4mE8cROIgEgdRmTje%2B/Xi88fvfLR9lImD%2BSrFcfwDd%2BSROx9tE5XieNSf9UJlPMrF8ah8MlGrjEfRf9n/sfMVGFtdz3H6C9nCcXDQja7nYBpxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYOoKY4qtxK4s5Y5snIQiYOoNQ47y84aZ8fKQSQOog5x2Fn21D4vVg6iPnFYPHbTZUa6rRz62Eevuei5rehjBx1nwTkHUec4LB5r9R3//iuHPlbpPvJDthV9zDdizJtu%2B/Qm94WaYNxHcewJqSVktKEjPPyvFX2MM3psx24rf7PFdDTnIzcvjlcqOW3yMrwgjlcqOWjV1rwyjjeNrsf50HP3/fpcGW%2B6aRzKOOKOcSjjoNvFoYzjXla/gHlk8V53WTmUccIt4lDGOdePQxmnXTwOZbS4chzKaHTZOJTR7ppxKKOLC8ahjF6uFocyOrpUHMro6zpxKKO7i8ShjBGuEIcyBikfhzLGqR2HMoaqej2HLCYouXIoY456cShjmmJxKGOmSnEoY7IycShjvhpxKGOJAnEoY5Xd41DGQlv/yp61dl85WEgcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB9FvxUD28CVyyrEAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image/png%22%7D%5D%7D">
+<style>
+:root{--bg:#14161c;--card:#1e222b;--card2:#262b36;--tx:#eef0f5;--dim:#9aa3b5;--acc:#ffb347;--acc2:#ffd28a;--ok:#5fd18a;--bad:#ff6b6b;--line:#323846}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-bottom:100px}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 6px;display:flex;align-items:baseline;gap:10px}
+header h1{margin:0;font-size:24px;letter-spacing:.3px}header span{color:var(--dim);font-size:14px}
+main{padding:6px 14px 110px;max-width:640px;margin:0 auto}
+h2{font-size:20px;margin:18px 2px 10px}h2 small{color:var(--dim);font-weight:400;font-size:14px}
+h3{margin:16px 0 4px;font-size:16px;color:var(--acc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card p{margin:6px 0 2px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--acc)}
+.personal{border-color:#5a4524;background:#241f17}
+.why{background:#1b2230}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 2px 6px}
+.date{font-weight:600}
+.chip{font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 10px;border-radius:99px}
+.chip.joke{background:#ffb347;color:#222}.chip.wisdom{background:#7ab8ff;color:#10233a}
+.banner{background:#3a2d12;border:1px solid var(--acc);color:#ffe4b0;border-radius:14px;padding:12px 14px;margin:8px 0}
+.banner.ok{background:#12301f;border-color:var(--ok);color:#c9f5da}
+.banner.warn{background:#2f1a1a;border-color:var(--bad);color:#ffd2d2}
+.note{color:var(--dim);padding:8px 4px}
+.fine{color:var(--dim);font-size:14px;margin:8px 2px}
+.optlabel{font-size:13px;color:var(--dim);margin-bottom:6px}.optlabel span{margin-left:6px;padding:1px 8px;border:1px solid var(--line);border-radius:99px}
+.tick{color:var(--ok)}
+.opt.picked{border-color:var(--ok);background:#17261e}
+textarea,input,select{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+textarea{resize:vertical}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{flex:1 1 auto;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--acc);color:#241a07;border-color:var(--acc)}
+.btn.danger{color:var(--bad)}
+.btn.big{width:100%;min-height:58px;margin:12px 0 4px;font-size:18px}
+.btn:active{filter:brightness(1.2)}
+.link{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#10121a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--dim);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+details.sect{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0}
+details.sect summary{padding:16px;font-weight:700;font-size:18px;cursor:pointer;list-style:none;min-height:54px}
+details.sect summary::-webkit-details-marker{display:none}
+details.sect summary:after{content:'+';float:right;color:var(--acc)}details.sect[open] summary:after{content:'\2212'}
+.sbody{padding:0 14px 14px}
+.lbl{display:block;margin:14px 2px 6px;font-weight:600}.lbl small{color:var(--dim);font-weight:400}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.row input{flex:1;min-width:0}
+.icon{flex:0 0 46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--dim);font-size:16px;cursor:pointer}
+.icon.on{color:var(--acc);border-color:var(--acc)}.icon.del{color:var(--bad)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+.seg button{flex:1;min-height:48px;background:var(--card2);border:0;color:var(--dim);font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:#241a07}
+.arrow{color:var(--dim)}
+.swap{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.chk{display:inline-block;font-size:14px;color:var(--dim);margin:4px 10px 4px 0}
+.chips i{display:inline-block;font-style:normal;font-size:12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin:2px}
+.meta{font-size:14px;color:var(--dim);margin:2px 2px 8px}.okc{color:var(--ok)}.dim{color:var(--dim)}
+.setlabel{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:1px;margin:10px 0 2px}
+.hopt{font-size:15px;padding:8px 6px;border-top:1px solid var(--line)}
+.hopt.picked{background:#17261e;border-radius:8px}
+.hopt .n{display:inline-block;width:20px;color:var(--dim)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:#fff;color:#111;padding:12px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;max-width:90%;z-index:9;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.seg.big3 button{min-height:56px;font-size:16px}
+.setup p{color:var(--dim)}
+.chip.appreciation{background:#ff8fab;color:#3a0b1a}
+.chip.cat{background:var(--card2);color:var(--acc2);border:1px solid var(--line);font-weight:600;letter-spacing:0;font-size:12px;vertical-align:middle}
+.chip.cat.fallen{color:#9ec5ff}
+.pname{font-size:19px}.phead{margin-bottom:6px}.psub{font-size:14px;color:var(--dim);margin-top:2px}.late{color:var(--bad)}
+.whyline{color:#cfd5e4;margin:6px 0 8px}.btns.small .btn{min-height:44px;font-size:14px;padding:0 12px}
+.stats{display:flex;gap:16px;color:var(--dim);font-size:14px;margin:6px 2px}.stats b{color:var(--acc)}
+.donecard{opacity:.85}.otherform{margin:10px 0}.otherform select,.otherform input{margin-bottom:8px}
+.tips{margin:4px 0 8px;color:var(--dim);font-size:14px}.tips summary{cursor:pointer;color:var(--acc2)}.tips ul{margin:6px 0 0 18px;padding:0}
+.draftsh{font-size:16px;margin:14px 2px 6px}.draftsh small{color:var(--dim);font-weight:400}
+.tagp{color:var(--ok);border-color:var(--ok)!important}
+.prow{cursor:pointer}.orow .grow{flex:1}.orow .btn{flex:0 0 auto;min-height:44px}
+details.inner{margin:14px 0 4px;background:var(--card2)}details.inner summary{font-size:15px}
+.card.setup p{color:var(--dim)}
+label.btn{cursor:pointer}
+.chip{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><h1>Patience</h1><span>honest check-ins with the people who matter</span></header>
+<main id="app"></main>
+<nav id="navbar">
+<button data-view="today">Today</button>
+<button data-view="people">People</button>
+<button data-view="log">Log</button>
+<button data-view="settings">Settings</button>
+<button data-view="help">Help</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Patience: content banks =====
+   Format: "groups[:flags]|text"
+   groups: g = friend/close/other, f = family, w = work/mentor, x = fallen out
+   flags : o = owns the gap (only used when you're overdue)
+   tokens: {appr} "I appreciate ...", {memory}, {topic}  (only used if the person has them saved) */
+var APPRECIATION = [
+"gf:o|I don't say this enough: you matter to me, and I haven't been showing it the way I mean it. I'm working on that.",
+"gfw|Thank you for being you. The people around you are lucky, and I'm one of them.",
+"gf|You make things lighter just by being around. I appreciate that more than my texts have shown.",
+"gf|I'm grateful you're in my life. No reason, no agenda. I just didn't want it to stay unsaid.",
+"gf|Some people change how you see things for the better. You're one of mine.",
+"gf:o|I know I'm not always great at staying in touch. It's never because you don't matter. You do.",
+"gfw|I realized I never properly thanked you for being there. So, thank you. I mean it.",
+"gf|You're one of the people I'd call first with good news. That says a lot.",
+"gf|I think about you more than I text you. Today the text caught up.",
+"gf|Thank you for being patient with me. I notice it, and I'm trying to deserve it.",
+"gf:o|It's been too long since I reached out, and that's on me, not you. I'm glad you're in my life.",
+"f|Family isn't always easy, but you're a big part of what makes this feel like home.",
+"f|I'm proud of you. I should say it out loud more often.",
+"f|Thank you for all the things you do that I probably never thanked you for properly.",
+"f:o|I've been showing up less than I want to. I love you, and I'm going to do better.",
+"f|You've shaped who I am more than you know. I appreciate you.",
+"gf|The best part of my week is when I hear from you. I just realized I never told you that.",
+"gf|You've been there for more than you know, and I'm not good at saying thank you out loud. Thank you.",
+"gf|I think of you when something good happens, and I want you to know that.",
+"gf|You're easy to be myself around. That's a gift, and I don't take it for granted.",
+"gf|Whatever else is going on, I'm lucky to have you. That's the whole message.",
+"gf|You've made my life better in ways I probably never mentioned. I'm mentioning it now.",
+"gf|I appreciate how you've stuck with me through my flaky stretches. It means a lot.",
+"gf|I could name a hundred reasons I'm glad you're around. Starting with this one: you make me feel like I belong.",
+"gf|You're one of the good ones. I wanted you to hear that from me directly.",
+"f|You're one of the first people I think of when I think of home.",
+"f|No matter how long between calls, you're always in my corner and I'm always in yours.",
+"f|I don't say it enough: I love you, and I'm grateful for you.",
+"w|I appreciate how you show up. It doesn't go unnoticed, and it makes the work better.",
+"w|Thanks for being someone I can count on. I don't say it enough.",
+"w|You've helped me more than you probably realize. Thank you.",
+"w|The way you handle pressure makes everyone around you steadier. I notice it, and I'm grateful.",
+"w|I learn something every time we work together. Thank you for sharing what you know.",
+"w|You make the team better by being on it. I wanted to say that directly.",
+"w|Thank you for the little things you do that nobody sees. I see them.",
+"w|You've made my job easier more than once. I haven't forgotten, and I appreciate it.",
+"w|Working with someone who is honest and kind is rarer than it should be. You're both.",
+"w:o|It's been a while since I checked in, and I should have done it sooner. I value working with you.",
+"gfw|I appreciate {appr}. I don't say it enough.",
+"gfw|Something I don't tell you enough: I appreciate {appr}.",
+"gfw|I was thinking about this today: I appreciate {appr}. Just wanted you to hear it from me.",
+"gfw|Out of everything, I appreciate {appr}. It matters more than you probably know.",
+"gf|You probably don't realize it, but I appreciate {appr}.",
+"gf|I was just remembering {memory}. I'm grateful for moments like that with you.",
+"fw|I keep thinking about {topic}. How's it going? I'd really like to hear.",
+"gf|I keep thinking about {topic}. How's it going? I'd really like to hear, not just ask.",
+"x|I've been thinking about you. No agenda. I just hope you're doing well.",
+"x|I miss having you in my life. You don't have to answer. I just didn't want it to go unsaid.",
+"x:o|I've thought a lot about how things went between us, and I own my part. I'm sorry.",
+"x|There's a lot about you I appreciate that didn't stop mattering when we stopped talking.",
+"x|I'm not writing to argue or to fix everything in one text. I just wanted to say you mattered to me, and you still do.",
+"x:o|I've wanted to reach out for a while, and I'm sorry it took me this long.",
+"x|I remember the good parts, and there were a lot of them. Thank you for that.",
+"x|I could have handled things better. I'm sorry, and I'm not asking for anything in return.",
+"x|I'm glad you were part of my life. I hope you're really well.",
+"x|I don't need to rehash anything. I just want you to know the door is open on my side.",
+"x|If you ever want to talk, or just trade a hello, I'd be glad.",
+"x|I still appreciate {appr}. That never stopped being true.",
+"x|I appreciate {appr}, and that didn't change when we stopped talking.",
+"x|I was just remembering {memory}. I'm grateful for that, and I wanted you to know.",
+"x|I've wondered about {topic}. If you ever feel like telling me how it's going, I'd love to hear."
+];
+
+var JOKES = [
+"gfwx|Why did the scarecrow get promoted? He was outstanding in his field.",
+"gfwx|What do you call a fake noodle? An impasta.",
+"gfwx|I used to hate facial hair, but then it grew on me.",
+"gfwx|Why can't you trust the stairs? They're always up to something.",
+"gfwx|Why did the bike fall over? It was two tired.",
+"gfwx|What do you call cheese that isn't yours? Nacho cheese.",
+"gfwx|I'd tell you a construction joke, but I'm still working on it.",
+"gfwx|Why did the coffee file a police report? It got mugged.",
+"gfwx|Why did the math book look sad? It had too many problems.",
+"gfwx|What did the zero say to the eight? Nice belt.",
+"gfwx|Why don't eggs tell jokes? They'd crack each other up.",
+"gfwx|I'm reading a book on anti-gravity. I can't put it down.",
+"gfwx|What do you call a bear with no teeth? A gummy bear.",
+"gfwx|Why did the tomato blush? It saw the salad dressing.",
+"gfwx|What do you call a magic dog? A labracadabrador.",
+"gfwx|Why don't scientists trust atoms? They make up everything.",
+"gfwx|What do you call a sleeping bull? A bulldozer.",
+"gfwx|How do you organize a space party? You planet.",
+"gfwx|What's brown and sticky? A stick.",
+"gfwx|Why did the golfer bring two pairs of pants? In case he got a hole in one.",
+"gfwx|What do you call a fish in a bowtie? Sofishticated.",
+"gfwx|What did the ocean say to the shore? Nothing, it just waved.",
+"gfwx|Why did the phone wear glasses? It lost its contacts.",
+"gfwx|Why did the chicken join a band? It had the drumsticks.",
+"gfwx|I lost my thesaurus. I'm at a loss for words, terms, and expressions.",
+"gfwx|I'm afraid for the calendar. Its days are numbered.",
+"gfwx|I used to be a banker, but I lost interest.",
+"gfwx|What do you call a belt made out of watches? A waist of time.",
+"gfwx|I told a joke about the city bus. Still waiting for it to show up.",
+"gfwx|I tried to catch fog this morning. I mist.",
+"gfwx|What did the janitor say when he jumped out of the closet? Supplies!",
+"gfwx|Why was the cookie sad? Its mom was a wafer so long.",
+"gfwx|I only know 25 letters of the alphabet. I don't know y.",
+"gfwx|Why did the stadium get hot after the game? All the fans left.",
+"gf|I'd tell you a Wi-Fi joke, but I don't think we'd connect.",
+"gf|My phone says 1% battery. That's the most honest thing it's said all day.",
+"gf|My gym membership and I have an understanding: they take my money, I take the stairs once a month.",
+"gf|I'm great at multitasking. I can waste time, be unproductive, and procrastinate all at once.",
+"gf|I asked my GPS for directions to my own house. It said recalculating, and then it quit.",
+"gf|I finally folded a fitted sheet perfectly. Nobody was there to see it, so it never happened.",
+"gf:o|My calendar and I have a complicated relationship. It reminds me of everything, and I ignore it professionally. Not this time.",
+"gf:o|I'm great at thinking about people. Sending the text is the tricky part. Today I did the tricky part.",
+"gf:o|I have 47 unread messages and one good intention. Today the intention won.",
+"gf:o|I set a reminder to text you, then dismissed the reminder. Classic me. Anyway, hi.",
+"w|I'd send you an email, but it would just be another meeting that could have been a text.",
+"w|I'm not saying I'm bad at replying to emails, but my inbox has a gap year planned.",
+"w|Why don't programmers like nature? Too many bugs.",
+"w|What's a computer's favorite snack? Microchips.",
+"w|Why was the computer cold? It left its Windows open.",
+"gf|Still laughing about {memory}. Some things never get old.",
+"gfx|I thought of {memory} today and laughed out loud. That's all. I just wanted to say it.",
+"gfw|Random, but {memory} popped into my head and I'm still grinning.",
+"gf|Why did the scarecrow get promoted? He was outstanding in his field. Real question though: how's {topic} going?",
+"gfw|Here's a pun to get you through the day: what do you call a fake noodle? An impasta. Also, how's {topic}? I've been wondering.",
+"gf|Why don't eggs tell jokes? They'd crack each other up. Okay, serious for a second: how's {topic} going?",
+"x|Why did the bike fall over? It was two tired. I'm hoping a bad joke is a gentle way to say hello.",
+"x|I'm terrible at small talk, so here's a pun: I used to hate facial hair, but then it grew on me. Hope you're well.",
+"x|Why did the math book look sad? It had too many problems. Hoping yours are small ones lately."
+];
+
+var WISDOM = [
+"gfwx|Staying close isn't about big gestures. It's one small, honest message at a time.",
+"gf|Good intentions don't count until someone feels them. I'm trying to turn mine into actual messages.",
+"gfwx|The best time to reach out was a while ago. The second best time is now.",
+"gfwx|Don't wait for the perfect words. A clumsy message beats a perfect silence.",
+"gfwx|People rarely remember what you said. They remember that you showed up.",
+"gfw|Relationships don't need to be perfect. They need to be tended.",
+"gfwx|A short message today beats a long one that never gets sent.",
+"gfw|Being thought of is a gift. Being told about it is a better one.",
+"gf|Love that stays in your head doesn't do the other person much good. Say it out loud.",
+"gfwx|You can't make up for lost time, but you can make good use of the time you have.",
+"x|Time passing doesn't close a door. Sometimes it just makes it easier to knock.",
+"gfwx|Kindness costs very little and gets remembered for a long time.",
+"gfw|The people worth keeping are worth the awkward first message.",
+"gfwx|Reaching out first isn't weakness. It's the part that makes the connection possible.",
+"gfwx|Small and consistent beats big and rare.",
+"gfw|Ask one real question and listen to the whole answer. That's most of friendship.",
+"gf:o|Nobody is too busy for the people they love. Some of us just need reminders. I'm one of them.",
+"gfw|Showing up late is still showing up.",
+"gf|Let the people you care about hear it from you, not just assume it.",
+"gf|If someone's on your mind, that's your cue. Don't file it for later.",
+"gf|Friendship runs on tiny deposits. Today I'm making one.",
+"f|Family is the people who stay in your story. Keep writing back.",
+"f|One call can matter more than you'd guess, to the people who grew up with you or because of you.",
+"f|Home is where people know your whole story. Check in on the ones who know yours.",
+"f:o|I keep meaning to call more and calling less. I'd rather say that than make an excuse.",
+"w|A good working relationship is built on the little check-ins, not just the big projects.",
+"w|People remember who made time for them. Make a little.",
+"w|Thanking people at work costs nothing and is rarer than it should be.",
+"w|Careers are long and people are the best part. I'm glad you're one of mine.",
+"w|The best colleagues make everyone around them better. That's you, and I wanted to say it.",
+"w|Don't wait for a review to tell someone they're doing well. Tell them now.",
+"w|Real networking is just staying friendly with good people. This is me doing that.",
+"x|You can be right or you can be close. Most days I'd choose close.",
+"x|Forgiveness doesn't mean forgetting. It means making room.",
+"x|An apology isn't a trade. You offer it without needing one back.",
+"x|You don't have to fix everything in one message. Opening the door is enough.",
+"x|Pride keeps a lot of good people apart. I'd rather be wrong and connected.",
+"x|Distance gives perspective. It also gives a chance to start over, gently.",
+"x|The goal isn't to win the old argument. It's to find out if there's still room for each other.",
+"x|A hello without conditions is sometimes the kindest thing to send.",
+"gfw|I've been thinking about {topic}. Whatever happens with it, I'm in your corner. Tell me how it's going when you can.",
+"gf|Real talk: {topic} is a big deal, and I don't want to treat it like small talk. How are you really doing with it?",
+"x|I've wondered how {topic} turned out. No pressure, but I'd be glad to hear.",
+"gf|I was thinking about {memory}. Good people leave good memories, and you've left me plenty."
+];
+
+var FOR_YOU = [
+"Forgetting isn't the same as not caring. Showing up now is how you prove which one it is.",
+"You don't have to be perfect at this. You just have to keep trying, honestly.",
+"The people who matter to you would rather have a clumsy message than a perfect silence.",
+"You meant to. Today you do. That counts.",
+"Care that nobody can see doesn't help anyone. Today you let it show.",
+"You're not behind. You're starting. Pick one person.",
+"One honest message is worth more than ten good intentions.",
+"Being absent-minded doesn't make you a bad friend. Staying absent does. You're here, so let's go.",
+"Guilt is a bad reminder system. Let this be the better one.",
+"You don't owe anyone a perfect excuse, just a real hello.",
+"Your people are probably thinking about you too. Somebody has to go first. Go first.",
+"Today's goal is small: one person, one honest message.",
+"Love shows up in small, boring, repeated ways. This is one of them.",
+"Be proud you're trying. Then send the text."
+];
+
+var WHY_GENERAL = [
+{a:'For them', text:"Most people don't keep score of who reached out. They just remember how it felt when someone did. A short message tells them they were on your mind."},
+{a:'For them', text:"People often assume you're busy or not interested, because nobody tells them otherwise. A message replaces that guess with the truth."},
+{a:'For them', text:"Being thought of is one of the best feelings there is, and it costs about thirty seconds."},
+{a:'For you', text:"Keeping your people close is part of how you stay steady yourself. Connection is less of a favor you do and more of something you need."},
+{a:'For you', text:"Relationships fade quietly, in the gaps. Nobody decides to lose touch. Closing a gap now is far easier than repairing one later."},
+{a:'For you', text:"Following through on a small intention builds trust with yourself. Each message is proof that your good intentions turn into action."},
+{a:'The psychology of it', text:"People tend to underestimate how much a simple check-in is appreciated, and overestimate how awkward it will feel. The awkward part usually lasts a few seconds."},
+{a:'The psychology of it', text:"Small, regular contact usually does more for a relationship than rare big gestures. Consistency tells people they can count on you."},
+{a:'The psychology of it', text:"Feeling remembered tends to lift mood, for the person who gets the message and for the one who sends it."},
+{a:'The social side of it', text:"Your circle is built from small habits. A message here and there keeps you part of each other's lives, even when schedules and distance get in the way."},
+{a:'The social side of it', text:"Reaching out first sets the tone for the whole relationship. It tells people it's safe to reach back."},
+{a:'The social side of it', text:"A wider web of people who know you and care about you makes everything easier: good news is better, hard news is lighter, and help is closer."}
+];
+
+var PERSON_WHY = [
+"g|{name} probably wonders sometimes whether you think about {them}. A text answers that.",
+"g|A steady 'thinking of you' changes how {they} {~feel} about the whole friendship. It doesn't have to be long.",
+"g|Connections fade in the gaps. One message to {name} fills one.",
+"f|Family can wait a long time for a call and never say so. Don't make {name} wait to find out you care.",
+"f|{name} is part of your story. Staying in touch keeps you in {their} story too.",
+"f|With family, the small check-ins are what hold things together, not the holidays alone.",
+"w|Work relationships last when people feel noticed. A thoughtful message to {name} pays off for both of you.",
+"w|A real check-in, not a favor request, is rare. {name} will remember it.",
+"x|Reaching out to {name} isn't about winning anything. It's about leaving a door open, gently, without expecting anything back.",
+"x|Keep it short, own your part, and don't need an answer. How {they} {~respond} is {their} call.",
+"x|If {name} doesn't reply, that doesn't erase the message. It still lands."
+];
+
+var FALLEN_TIPS = [
+"Keep it short. One honest message, not a long explanation.",
+"Own your part without a \"but\". No excuses, no re-arguing the past.",
+"Don't ask for anything back. A reply is a bonus, not the goal.",
+"If they don't answer, don't chase. Wait a few weeks and send one light hello."
+];
+
+var ASKS = {
+  g:["Can I call you this week? Even ten minutes.","Are you free for a quick call tonight or tomorrow? I'll do the calling.","Want to grab a coffee or a walk this week? My treat.","Can I come see you soon? Name a day.","Let's put something on the calendar. What day works for you?"],
+  f:["Can I call you this weekend?","When's a good time for a call? I'll do the calling.","I'd like to come by soon. Which day is good for you?","Can we get a call on the calendar this week?"],
+  w:["Got fifteen minutes this week to catch up properly?","Want to grab a quick coffee or call this week?","Can we put a short check-in on the calendar?"],
+  x:["No pressure to reply.","You don't have to answer. I just wanted you to know.","If you ever want to talk, I'll be glad to listen.","Reply whenever, or don't. I'm not keeping score."]
+};
+
+var TONES = {
+  warm:{label:'Warm and real (default)',
+    greet:["Hey {name}.","Hi {name}.","Thinking of you, {name}."],
+    lead:{appreciation:["Something I don't say enough:","Quick thing, from the heart:"],joke:["Got one for you:","This one made me think of you:"],wisdom:["Something I've been thinking about:","Real talk, because I care:"]}},
+  funny:{label:'Funny and playful',
+    greet:["Hey {name}!","{name}! It's me.","Hey you, {name}."],
+    lead:{appreciation:["Warning, I'm about to be sincere:","Not a joke, for once:"],joke:["Dad-level joke incoming:","Okay, listen:"],wisdom:["Free advice, worth every penny:","Unsolicited wisdom:"]}},
+  calm:{label:'Calm and low-key',
+    greet:["Hi {name}.","Hey {name}."],
+    lead:{appreciation:["Just wanted to say:"],joke:["Small joke for your day:"],wisdom:["A thought:"]}},
+  custom:{label:'My own (type my lead-ins)',greet:["Hey {name}.","Hi {name}."],lead:{appreciation:[],joke:[],wisdom:[]}}
+};
+var FALLEN_GREET = ["Hi {name}.","Hey {name}.","{name}, hi."];
+/* ===== Patience: core logic (no DOM) ===== */
+var STORE_KEY = 'patience.v1';
+var ANCHOR = '2026-12-01';              // appreciation day
+var TYPES = ['appreciation','joke','wisdom'];
+var TYPE_LABEL = {appreciation:'APPRECIATION DAY', joke:'JOKE DAY', wisdom:'WISDOM DAY'};
+var TYPE_HINT = {
+  appreciation:'Tell someone, specifically, what you appreciate about them.',
+  joke:'A clean joke or a shared memory to make them smile.',
+  wisdom:'A real thought worth sending, with a real question or next step.'
+};
+var CATS = {
+  close:{label:'Close friend or partner', g:'g', cad:7},
+  family:{label:'Family', g:'f', cad:7},
+  friend:{label:'Friend', g:'g', cad:14},
+  work:{label:'Work or mentor', g:'w', cad:30},
+  fallen:{label:'Fallen out, reconnecting', g:'x', cad:21},
+  other:{label:'Someone else', g:'g', cad:30}
+};
+var CAT_ORDER = ['close','family','friend','work','fallen','other'];
+var CADENCES = [3,7,14,21,30,60,90,180];
+var SINCE = {
+  unknown:{label:'Not sure', days:30},
+  week:{label:'This past week', days:5},
+  month:{label:'About a month', days:30},
+  months:{label:'A few months', days:120},
+  year:{label:'A year or more', days:400}
+};
+var PRON = {
+  she:{subj:'she',obj:'her',poss:'her',plural:false},
+  he:{subj:'he',obj:'him',poss:'his',plural:false},
+  they:{subj:'they',obj:'them',poss:'their',plural:true}
+};
+var REL_SUGGEST = ['Mom','Dad','Brother','Sister','Son','Daughter','Grandparent','Aunt','Uncle','Cousin','Friend','Best friend','Partner','Coworker','Boss','Mentor','Neighbor','Former friend','Ex-partner','Other'];
+
+var HEAVY = ['die','dies','died','dying','dead','death','deadly','kill','kills','killed','killing','suicide','suicidal','drug','drugs','overdose','jail','prison','arrest','arrested','cancer','sick','sickness','illness','disease','hospital','rehab','recovery','relapse','sober','sobriety','addict','addicted','addiction','alcoholic','alcohol','funeral','cemetery','grave','coffin','abuse','abused','depressed','depression','anxiety','trauma','gun','guns','shoot','shooting','murder','rape','weapon','chemo','therapy','diagnosis','surgery','bleeding','blood','self-harm'];
+/* stock excuses and empty promises: always blocked so a draft can't be a cop-out */
+var COPOUT = ['been so busy','been busy','i\'ve been busy','life got crazy','life\'s been crazy','life has been crazy','catch up sometime','hang out sometime','get together sometime','we should catch up','we should hang out','we should get together','let\'s catch up sometime','long time no','sorry i\'ve been mia','sorry i\'ve been so bad'];
+
+/* ---------- dates / zones ---------- */
+function partsIn(d, tz){
+  var o={}, f;
+  var opt={year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
+  try{ opt.timeZone=tz; f=new Intl.DateTimeFormat('en-US',opt); }
+  catch(e){ opt.timeZone='UTC'; f=new Intl.DateTimeFormat('en-US',opt); }
+  f.formatToParts(d).forEach(function(p){o[p.type]=p.value;});
+  return {ymd:o.year+'-'+o.month+'-'+o.day, hour:parseInt(o.hour,10)%24, minute:parseInt(o.minute,10)};
+}
+function dayNum(ymd){var p=ymd.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000);}
+function dayType(ymd){return TYPES[(((dayNum(ymd)-dayNum(ANCHOR))%3)+3)%3];}
+function prettyDate(ymd){var p=ymd.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],12)).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'});}
+function fmtTime(hhmm){var p=String(hhmm||'15:00').split(':'),h=+p[0],m=p[1]||'00';return ((h%12)||12)+':'+m+' '+(h<12?'AM':'PM');}
+function timeMin(hhmm){var p=String(hhmm||'15:00').split(':');return (+p[0])*60+(+p[1]||0);}
+function addDays(ymd,n){var t=new Date((dayNum(ymd)+n)*86400000);return t.toISOString().slice(0,10);}
+function deviceZone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York';}catch(e){return 'America/New_York';}}
+
+/* ---------- text helpers ---------- */
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function applySwaps(text, swaps){
+  var out=String(text);
+  (swaps||[]).forEach(function(s){
+    if(!s||!s.from) return;
+    var re=new RegExp("(^|[^A-Za-z0-9'])("+escRe(s.from)+")(?![A-Za-z0-9])","gi");
+    out=out.replace(re,function(m,pre,word){var to=String(s.to||'');if(to&&word.charAt(0)!==word.charAt(0).toLowerCase())to=to.charAt(0).toUpperCase()+to.slice(1);return pre+to;});
+  });
+  return out;
+}
+function allBlocked(settings){
+  var u=(settings.blocked||[]).map(function(x){return String(x).trim().toLowerCase();}).filter(Boolean);
+  return HEAVY.concat(COPOUT,u);
+}
+function findBlocked(text, settings){
+  var t=String(text).toLowerCase().replace(/[’]/g,"'");
+  var list=allBlocked(settings);
+  for(var i=0;i<list.length;i++){
+    var re=new RegExp("(^|[^a-z0-9'])"+escRe(list[i])+"(?![a-z0-9])");
+    if(re.test(t)) return list[i];
+  }
+  return null;
+}
+function endPunct(s){s=String(s).trim();return /[.!?]["')\]]?$/.test(s)?s:s+'.';}
+function fill(text, vals){return String(text).replace(/\{(\w+)\}/g,function(w,k){return (k in vals)?vals[k]:w;});}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function conj(v,pl){if(pl)return v;if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';if(/(s|sh|ch|x|z)$/.test(v))return v+'es';return v+'s';}
+/* person templates: {name} {they} {them} {their} {~verb} */
+function personTpl(text, person){
+  var p=PRON[person.pron]||PRON.they;
+  return String(text).replace(/\{(~?)([A-Za-z_]+)\}/g,function(w,tilde,name){
+    var low=name.toLowerCase(),out=null;
+    if(tilde) out=conj(low,p.plural);
+    else if(low==='name') out=person.name;
+    else if(low==='they') out=p.subj; else if(low==='them') out=p.obj; else if(low==='their') out=p.poss;
+    if(out===null) return w;
+    return name.charAt(0)!==name.charAt(0).toLowerCase()?cap(out):out;
+  });
+}
+
+/* ---------- random ---------- */
+function shuffle(a,rng){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a,rng){return a[Math.floor(rng()*a.length)];}
+function newId(rng){return 'p'+Date.now().toString(36)+Math.floor((rng||Math.random)()*1e6).toString(36);}
+
+/* ---------- banks ---------- */
+function parseBank(arr,type){
+  return arr.map(function(s,i){
+    var k=s.indexOf('|'),h=s.slice(0,k),t=s.slice(k+1),p=h.split(':'),needs=[];
+    ['appr','memory','topic'].forEach(function(n){if(t.indexOf('{'+n+'}')>=0)needs.push(n);});
+    return {id:type.charAt(0)+i,g:p[0],own:(p[1]||'').indexOf('o')>=0,text:t,needs:needs};
+  });
+}
+var BANKS = {appreciation:parseBank(APPRECIATION,'appreciation'),joke:parseBank(JOKES,'joke'),wisdom:parseBank(WISDOM,'wisdom')};
+var LISTKEY = {appr:'appr',memory:'memories',topic:'topics'};
+
+/* ---------- settings / people ---------- */
+function defaultSettings(){
+  return {
+    tz:deviceZone(), remindTime:'15:00', notifOn:false, lastNotified:'',
+    maxPerDay:3, asks:'sometimes',
+    tone:'warm', customLeads:[], slang:[], slangFreq:'some', blocked:[], swaps:[], samples:'',
+    signoffs:['Talk soon.','Thinking of you.','Hit me back whenever.'],
+    signoffsFallen:['Hope you\'re doing well.','Take care of yourself.','Thinking of you.'],
+    signoffMode:'rotate', fixedSignoff:'Talk soon.',
+    setupDone:false
+  };
+}
+function newPerson(o,rng){
+  var cat=CATS[o.cat]?o.cat:'friend';
+  return {
+    id:newId(rng), name:String(o.name||'').trim(), nicks:o.nicks||[], rel:o.rel||'', cat:cat,
+    pron:PRON[o.pron]?o.pron:'they', number:o.number||'', cadence:o.cadence||CATS[cat].cad,
+    since:SINCE[o.since]?o.since:'unknown', appr:o.appr||[], memories:o.memories||[], topics:o.topics||[],
+    notes:o.notes||'', paused:false, snoozeUntil:'', created:o.created||''
+  };
+}
+function emptyState(){return {settings:defaultSettings(),people:[],log:[],days:{},shown:{},recent:{},lastSign:{}};}
+
+/* ---------- contact status ---------- */
+function lastContact(state,pid){
+  var last=null; state.log.forEach(function(e){if(e.pid===pid && (!last||e.date>last)) last=e.date;}); return last;
+}
+function gapDays(state,person,ymd){
+  var last=lastContact(state,person.id);
+  if(last) return dayNum(ymd)-dayNum(last);
+  var est=(SINCE[person.since]||SINCE.unknown).days;
+  var created=person.created||ymd;
+  return est+Math.max(0,dayNum(ymd)-dayNum(created));
+}
+function dueInfo(state,person,ymd){
+  var gap=gapDays(state,person,ymd), cad=person.cadence||14;
+  var last=lastContact(state,person.id);
+  var reachedToday=state.log.some(function(e){return e.pid===person.id&&e.date===ymd;});
+  var score=gap/cad*(person.cat==='fallen'?0.8:1);
+  return {gap:gap,cad:cad,last:last,reachedToday:reachedToday,due:gap>=cad,overdue:gap>=cad*1.5,score:score};
+}
+function pickToday(state,ymd){
+  var d=state.days[ymd]||{extra:[]};
+  var info={}; state.people.forEach(function(p){info[p.id]=dueInfo(state,p,ymd);});
+  var open=state.people.filter(function(p){return !p.paused && (!p.snoozeUntil||p.snoozeUntil<=ymd) && !info[p.id].reachedToday;});
+  var due=open.filter(function(p){return info[p.id].due;}).sort(function(a,b){return info[b.id].score-info[a.id].score;});
+  var picks=due.slice(0,state.settings.maxPerDay||3);
+  (d.extra||[]).forEach(function(id){var p=state.people.filter(function(x){return x.id===id;})[0]; if(p&&picks.indexOf(p)<0&&!info[id].reachedToday) picks.push(p);});
+  var done=state.people.filter(function(p){return info[p.id].reachedToday;});
+  var others=state.people.filter(function(p){return picks.indexOf(p)<0&&done.indexOf(p)<0;});
+  return {picks:picks,done:done,others:others,info:info,dueCount:due.length};
+}
+function stats(state,ymd){
+  var week={},days={};
+  state.log.forEach(function(e){days[e.date]=1; if(dayNum(ymd)-dayNum(e.date)<7&&dayNum(ymd)-dayNum(e.date)>=0) week[e.pid]=1;});
+  var streak=0,d=days[ymd]?ymd:addDays(ymd,-1);
+  while(days[d]){streak++;d=addDays(d,-1);}
+  return {weekPeople:Object.keys(week).length,streak:streak};
+}
+
+/* ---------- drafts ---------- */
+function groupOf(person){return CATS[person.cat].g;}
+function leadsFor(s,type){return s.tone==='custom'?(s.customLeads||[]).filter(Boolean):(TONES[s.tone]||TONES.warm).lead[type];}
+function greetingsFor(s,g){return g==='x'?FALLEN_GREET:(TONES[s.tone]||TONES.warm).greet;}
+function pickName(person,recent,rng){
+  var names=[person.name].concat((person.nicks||[]).filter(Boolean));
+  if(names.length===1) return names[0];
+  var c=names.filter(function(n){return (recent||[]).slice(-3).indexOf(n)<0;});
+  return pick(c.length?c:names,rng);
+}
+function pickSignoff(s,person,lastSign,rng){
+  var list=(groupOf(person)==='x'?s.signoffsFallen:s.signoffs).filter(Boolean);
+  if(!list.length) list=['Talk soon.'];
+  if(s.signoffMode==='fixed'&&groupOf(person)!=='x') return list.indexOf(s.fixedSignoff)>=0?s.fixedSignoff:list[0];
+  var c=list.filter(function(x){return x!==lastSign;}); if(!c.length)c=list;
+  return pick(c,rng);
+}
+function catOfLen(n,cuts){return n<cuts[0]?'S':(n<cuts[1]?'M':'L');}
+function buildDraft(ctx,cand,full){
+  var s=ctx.settings,g=groupOf(ctx.person),rng=ctx.rng;
+  var parts=[];
+  parts.push(pick(greetingsFor(s,g),rng));
+  var leads=leadsFor(s,ctx.type);
+  var lead=(full&&g!=='x'&&leads.length&&cand.text.length>=60&&rng()<0.45)?pick(leads,rng):'';
+  parts.push(lead?lead.trim()+' '+cand.text:cand.text);
+  var slang=(s.slang||[]).filter(function(x){return String(x).trim();});
+  var freq={off:0,some:0.3,lots:0.6}[s.slangFreq]; if(freq===undefined)freq=0.3;
+  if(full&&slang.length&&rng()<freq) parts.push(pick(slang,rng));
+  if(full&&(s.asks==='always'||(s.asks==='sometimes'&&rng()<0.5))) parts.push(pick(ASKS[g],rng));
+  parts.push(ctx.signoff);
+  var text=parts.map(function(x,i){return i===0&&!/[.!?]$/.test(x.trim())?x.trim()+'.':endPunct(x);}).join(' ');
+  text=fill(text,{name:ctx.name});
+  return applySwaps(text,s.swaps);
+}
+function generateDrafts(ctx){
+  var s=ctx.settings,p=ctx.person,rng=ctx.rng,g=groupOf(p),bank=BANKS[ctx.type];
+  var shown=ctx.shown||{}, taken=ctx.taken||{};
+  var cands=[];
+  bank.forEach(function(it){
+    if(it.g.indexOf(g)<0) return;
+    if(it.own&&!ctx.overdue) return;
+    var vals={},ok=true,key=it.id;
+    it.needs.forEach(function(n){
+      var list=(p[LISTKEY[n]]||[]).map(function(x){return String(x).trim();}).filter(Boolean);
+      if(!list.length){ok=false;return;}
+      var ix=Math.floor(rng()*list.length); vals[n]=list[ix]; key+='#'+n+ix;
+    });
+    if(!ok) return;
+    var body=fill(it.text,vals);
+    if(findBlocked(body,s)) return;
+    cands.push({id:key,base:it.id,text:body,need:it.needs.length>0,own:it.own,len:body.length});
+  });
+  var fresh=shuffle(cands.filter(function(c){return !(c.id in shown)&&!taken[c.base];}),rng);
+  var stale=shuffle(cands.filter(function(c){return (c.id in shown)||taken[c.base];}),rng).sort(function(a,b){
+    var ta=taken[a.base]?'9':'0',tb=taken[b.base]?'9':'0'; var da=ta+(shown[a.id]||''),db=tb+(shown[b.id]||''); return da<db?-1:(da>db?1:0);});
+  var ordered=fresh.concat(stale);
+  var lens=ordered.map(function(c){return c.len;}).sort(function(a,b){return a-b;});
+  var cuts=[lens[Math.floor(lens.length/3)]||60,lens[Math.floor(2*lens.length/3)]||110];
+  var sel=[],used={};
+  function take(pred,n){for(var i=0;i<ordered.length&&n>0;i++){var c=ordered[i];if(used[c.base])continue;if(pred(c)){sel.push(c);used[c.base]=1;n--;}}}
+  if(ctx.overdue) take(function(c){return c.own&&!shown[c.id]&&!taken[c.base];},rng()<0.6?2:1);
+  if(ordered.some(function(c){return c.need;})) take(function(c){return c.need&&!c.own;},2);
+  while(sel.length<5){
+    var cnt={S:0,M:0,L:0}; sel.forEach(function(c){cnt[catOfLen(c.len,cuts)]++;});
+    var order=shuffle(['S','M','L'],rng).sort(function(a,b){return cnt[a]-cnt[b];});
+    var got=null;
+    [fresh,stale].forEach(function(tier){
+      if(got) return;
+      for(var oi=0;oi<order.length&&!got;oi++){
+        got=tier.filter(function(c){return !used[c.base]&&!c.own&&catOfLen(c.len,cuts)===order[oi];})[0]||null;
+      }
+      if(!got) got=tier.filter(function(c){return !used[c.base]&&!c.own;})[0]||null;
+      if(!got&&tier===fresh) got=tier.filter(function(c){return !used[c.base];})[0]||null;
+    });
+    if(!got) got=ordered.filter(function(c){return !used[c.base];})[0]||null;
+    if(!got) break;
+    sel.push(got); used[got.base]=1;
+  }
+  sel=shuffle(sel,rng);
+  var out=[];
+  sel.forEach(function(c){
+    var text=buildDraft(ctx,c,true);
+    if(findBlocked(text,s)) text=buildDraft(ctx,c,false);
+    if(findBlocked(text,s)) return;
+    out.push({id:c.id,b:c.base,text:text,cat:catOfLen(c.len,cuts),detail:c.need,own:c.own});
+  });
+  return out;
+}
+
+/* ---------- day entries ---------- */
+function ensureDay(state,ymd){
+  var d=state.days[ymd];
+  if(!d){
+    var n=dayNum(ymd);
+    d={type:dayType(ymd),forYou:((n*5)%FOR_YOU.length+FOR_YOU.length)%FOR_YOU.length,why:((n*7)%WHY_GENERAL.length+WHY_GENERAL.length)%WHY_GENERAL.length,people:{},extra:[]};
+    state.days[ymd]=d;
+  }
+  return d;
+}
+function takenToday(d){var t={};Object.keys(d.people).forEach(function(pid){d.people[pid].rounds.forEach(function(r){r.forEach(function(o){t[o.b]=1;});});});return t;}
+function makeRound(state,person,ymd,entry,rng){
+  var d=ensureDay(state,ymd), info=dueInfo(state,person,ymd);
+  var shown=state.shown[person.id]=state.shown[person.id]||{};
+  var tk=takenToday(d);
+  var round=generateDrafts({settings:state.settings,person:person,type:d.type,ymd:ymd,rng:rng,shown:shown,taken:tk,overdue:info.overdue,name:entry.name,signoff:entry.signoff});
+  round.forEach(function(o){shown[o.id]=ymd;});
+  entry.rounds.push(round);
+  return round.length;
+}
+function ensureDrafts(state,person,ymd,rng){
+  var d=ensureDay(state,ymd), e=d.people[person.id];
+  if(!e){
+    var rec=state.recent[person.id]=state.recent[person.id]||[];
+    var name=pickName(person,rec,rng); rec.push(name); if(rec.length>6) rec.shift();
+    var signoff=pickSignoff(state.settings,person,state.lastSign[person.id],rng); state.lastSign[person.id]=signoff;
+    e={name:name,signoff:signoff,rounds:[],picked:null};
+    d.people[person.id]=e; makeRound(state,person,ymd,e,rng);
+  }
+  return e;
+}
+function regenerate(state,person,ymd,rng){
+  var e=ensureDrafts(state,person,ymd,rng);
+  var names=[person.name].concat(person.nicks||[]); if(names.indexOf(e.name)<0) e.name=person.name;
+  var list=(groupOf(person)==='x'?state.settings.signoffsFallen:state.settings.signoffs);
+  if(list.indexOf(e.signoff)<0||state.settings.signoffMode==='fixed'&&groupOf(person)!=='x') e.signoff=pickSignoff(state.settings,person,null,rng);
+  return makeRound(state,person,ymd,e,rng);
+}
+
+/* ---------- log ---------- */
+function logReach(state,o,rng){
+  var e={id:newId(rng),pid:o.pid,date:o.ymd,ts:o.ts||new Date().toISOString(),how:o.how||'text',type:o.type||'',text:o.text||'',note:o.note||''};
+  state.log.push(e); return e;
+}
+function removeLog(state,id){state.log=state.log.filter(function(e){return e.id!==id;});}
+
+/* ---------- phone / sms ---------- */
+function normalizeNumber(v){
+  v=String(v||'').trim(); if(!v) return null;
+  var digits=v.replace(/\D/g,'');
+  if(v.charAt(0)==='+') return digits.length>=8?'+'+digits:null;
+  if(digits.length===10) return '+1'+digits;
+  if(digits.length===11&&digits.charAt(0)==='1') return '+'+digits;
+  return null;
+}
+function smsLink(number,body){var n=normalizeNumber(number);return n?'sms:'+n+'?&body='+encodeURIComponent(body):null;}
+function telLink(number){var n=normalizeNumber(number);return n?'tel:'+n:null;}
+
+/* ---------- calendar reminder (.ics) ---------- */
+function buildICS(settings,ymd,now){
+  var t=String(settings.remindTime||'15:00').split(':'), hh=('0'+t[0]).slice(-2), mm=('0'+(t[1]||'00')).slice(-2);
+  var stamp=(now||new Date()).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  var start=ymd.replace(/-/g,'')+'T'+hh+mm+'00';
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Patience//Daily reach-out//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+    'UID:patience-daily-'+start+'@patience.local','DTSTAMP:'+stamp,'DTSTART;TZID='+settings.tz+':'+start,'DURATION:PT15M','RRULE:FREQ=DAILY',
+    'SUMMARY:Patience: reach out to someone','DESCRIPTION:One person. One honest message. Open Patience and pick a draft.',
+    'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Patience: reach out to someone','END:VALARM','END:VEVENT','END:VCALENDAR'];
+  return L.join('\r\n')+'\r\n';
+}
+/* ===== Patience: storage + UI ===== */
+var mem={};
+function lsGet(k){try{return window.localStorage.getItem(k);}catch(e){return mem[k]||null;}}
+function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){mem[k]=v;}}
+var state=null, view='today', editId=null, expanded={}, otherOpen={}, openSections={}, logFilter='', rng=Math.random;
+var setupDraft={};
+
+function normalizeState(st){
+  var base=emptyState(), s=Object.assign({},base.settings,(st&&st.settings)||{});
+  ['signoffs','signoffsFallen','customLeads','slang','blocked','swaps'].forEach(function(k){if(!Array.isArray(s[k]))s[k]=base.settings[k];});
+  if(!s.signoffs.length)s.signoffs=base.settings.signoffs;
+  if(!s.signoffsFallen.length)s.signoffsFallen=base.settings.signoffsFallen;
+  return {settings:s,people:(st&&Array.isArray(st.people))?st.people:[],log:(st&&Array.isArray(st.log))?st.log:[],
+    days:(st&&st.days&&typeof st.days==='object')?st.days:{},shown:(st&&st.shown)||{},recent:(st&&st.recent)||{},lastSign:(st&&st.lastSign)||{}};
+}
+function loadState(){var raw=lsGet(STORE_KEY),st=null;try{st=raw?JSON.parse(raw):null;}catch(e){st=null;}return normalizeState(st);}
+function save(){lsSet(STORE_KEY,JSON.stringify(state));}
+function S(){return state.settings;}
+function nowP(){return partsIn(new Date(),S().tz);}
+function personById(id){return state.people.filter(function(p){return p.id===id;})[0];}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.className='show';clearTimeout(toast._t);toast._t=setTimeout(function(){el.className='';},2400);}
+function copyText(text){
+  function fb(){var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext) return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fb();});
+  return Promise.resolve(fb());
+}
+function lines(v){return String(v).split(/\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function words(v){return String(v).split(/[\n,]/).map(function(x){return x.trim().toLowerCase();}).filter(Boolean);}
+function ago(n){return n<=0?'today':n===1?'yesterday':n<30?n+' days ago':n<365?Math.round(n/30)+' month'+(Math.round(n/30)===1?'':'s')+' ago':'over a year ago';}
+function everyLabel(n){return n===7?'every week':n===14?'every 2 weeks':n===30?'every month':n===21?'every 3 weeks':'every '+n+' days';}
+function relLabel(p){return p.rel||CATS[p.cat].label;}
+function dl(name,mime,content){
+  var blob=new Blob([content],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+function zoneList(){
+  var z=[]; try{if(Intl.supportedValuesOf)z=Intl.supportedValuesOf('timeZone');}catch(e){}
+  if(!z.length) z=['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Anchorage','Pacific/Honolulu','America/Phoenix','America/Toronto','America/Mexico_City','America/Bogota','America/Sao_Paulo','America/Argentina/Buenos_Aires','Atlantic/Reykjavik','Europe/London','Europe/Dublin','Europe/Madrid','Europe/Paris','Europe/Berlin','Europe/Rome','Europe/Athens','Europe/Moscow','Africa/Cairo','Africa/Lagos','Africa/Johannesburg','Asia/Dubai','Asia/Karachi','Asia/Kolkata','Asia/Dhaka','Asia/Bangkok','Asia/Shanghai','Asia/Singapore','Asia/Tokyo','Asia/Seoul','Australia/Perth','Australia/Sydney','Pacific/Auckland','UTC'];
+  var dz=deviceZone(); if(z.indexOf(dz)<0) z.unshift(dz); if(z.indexOf('UTC')<0) z.push('UTC');
+  return z;
+}
+function zoneSelect(id,act,cur){
+  var h='<select id="'+id+'" data-act="'+act+'">';
+  zoneList().forEach(function(z){h+='<option value="'+esc(z)+'"'+(z===cur?' selected':'')+'>'+esc(z.replace(/_/g,' '))+'</option>';});
+  return h+'</select>';
+}
+
+/* ---------- person form (setup + edit) ---------- */
+function personForm(p,pre){
+  p=p||{name:'',nicks:[],rel:'',cat:'friend',pron:'they',number:'',cadence:14,since:'unknown',appr:[],memories:[],topics:[],notes:''};
+  var h='<label class="lbl" for="'+pre+'name">What do you call them?</label><input id="'+pre+'name" value="'+esc(p.name)+'" placeholder="Name" autocomplete="off">';
+  h+='<label class="lbl" for="'+pre+'rel">Who are they to you? <small>(type anything)</small></label><input id="'+pre+'rel" list="'+pre+'rels" value="'+esc(p.rel)+'" placeholder="Mom, best friend, old roommate...">';
+  h+='<datalist id="'+pre+'rels">'+REL_SUGGEST.map(function(r){return '<option value="'+esc(r)+'">';}).join('')+'</datalist>';
+  h+='<label class="lbl" for="'+pre+'cat">Which fits best?</label><select id="'+pre+'cat" data-act="catChange" data-pre="'+pre+'">';
+  CAT_ORDER.forEach(function(k){h+='<option value="'+k+'"'+(p.cat===k?' selected':'')+'>'+esc(CATS[k].label)+'</option>';});
+  h+='</select>';
+  h+='<div class="lbl">Pronouns <small>(for the notes shown to you)</small></div><div class="seg" id="'+pre+'pron">';
+  [['she','she / her'],['he','he / him'],['they','they / them']].forEach(function(k){h+='<button type="button" class="'+(p.pron===k[0]?'on':'')+'" data-act="pronPick" data-pre="'+pre+'" data-v="'+k[0]+'">'+k[1]+'</button>';});
+  h+='</div>';
+  h+='<label class="lbl" for="'+pre+'num">Phone number <small>(optional)</small></label><input id="'+pre+'num" type="tel" inputmode="tel" value="'+esc(p.number)+'" placeholder="Mobile number" autocomplete="off">';
+  h+='<label class="lbl" for="'+pre+'cad">How often do you want to reach out?</label><select id="'+pre+'cad">';
+  CADENCES.forEach(function(n){h+='<option value="'+n+'"'+(p.cadence===n?' selected':'')+'>'+everyLabel(n)+'</option>';});
+  h+='</select>';
+  h+='<label class="lbl" for="'+pre+'since">When did you last really talk?</label><select id="'+pre+'since">';
+  Object.keys(SINCE).forEach(function(k){h+='<option value="'+k+'"'+(p.since===k?' selected':'')+'>'+SINCE[k].label+'</option>';});
+  h+='</select>';
+  h+='<details class="sect inner"'+((p.appr&&p.appr.length||p.memories&&p.memories.length||p.topics&&p.topics.length)?' open':'')+'><summary>Make it personal <small>(optional, but it\'s what keeps drafts from feeling generic)</small></summary><div class="sbody">';
+  h+='<label class="lbl" for="'+pre+'appr">I appreciate... <small>(finish the sentence, one per line)</small></label><textarea id="'+pre+'appr" rows="3" placeholder="how you always pick up when I call&#10;the way you make everyone feel welcome">'+esc((p.appr||[]).join('\n'))+'</textarea>';
+  h+='<label class="lbl" for="'+pre+'mem">Shared memories or inside jokes <small>(one per line)</small></label><textarea id="'+pre+'mem" rows="3" placeholder="the time we got lost on the way to the lake">'+esc((p.memories||[]).join('\n'))+'</textarea>';
+  h+='<label class="lbl" for="'+pre+'top">What\'s going on in their life? <small>(one per line)</small></label><textarea id="'+pre+'top" rows="3" placeholder="your new job&#10;the move">'+esc((p.topics||[]).join('\n'))+'</textarea>';
+  h+='<label class="lbl" for="'+pre+'oth">Other names I use for them <small>(commas)</small></label><input id="'+pre+'oth" value="'+esc((p.nicks||[]).join(', '))+'">';
+  h+='<label class="lbl" for="'+pre+'notes">Private notes <small>(only you see these)</small></label><textarea id="'+pre+'notes" rows="2">'+esc(p.notes||'')+'</textarea>';
+  h+='</div></details>';
+  return h;
+}
+function readPersonForm(pre){
+  var g=function(id){var e=document.getElementById(pre+id);return e?e.value:'';};
+  var on=document.querySelector('#'+pre+'pron button.on');
+  return {name:g('name').trim(),rel:g('rel').trim(),cat:g('cat'),pron:on?on.getAttribute('data-v'):'they',number:g('num').trim(),
+    cadence:parseInt(g('cad'),10)||14,since:g('since'),appr:lines(g('appr')),memories:lines(g('mem')),topics:lines(g('top')),
+    nicks:g('oth').split(',').map(function(x){return x.trim();}).filter(Boolean),notes:g('notes').trim()};
+}
+function validatePerson(o){
+  if(!o.name){toast('Add a name first.');return false;}
+  if(o.number&&!normalizeNumber(o.number)){toast('That number doesn\'t look right. Use 10 digits, or leave it blank.');return false;}
+  return true;
+}
+
+/* ---------- views ---------- */
+function draftCard(pid,e,r,i,o){
+  var p=personById(pid), isPick=e.picked&&e.picked.round===r&&e.picked.idx===i, link=smsLink(p.number,o.text);
+  var h='<div class="card opt'+(isPick?' picked':'')+'" data-pid="'+pid+'" data-r="'+r+'" data-i="'+i+'">';
+  h+='<div class="optlabel">Option '+(i+1)+' <span>'+(o.cat==='S'?'short':o.cat==='M'?'medium':'longer')+'</span>'+(o.detail?' <span class="tagp">personal</span>':'')+(isPick?' <b class="tick">&#10003; sent</b>':'')+'</div>';
+  h+='<textarea rows="'+Math.max(3,Math.ceil(o.text.length/34))+'" data-act="edit" aria-label="Draft '+(i+1)+'">'+esc(o.text)+'</textarea><div class="btns">';
+  h+=link?'<a class="btn primary" data-act="sms" href="'+esc(link)+'">Text '+esc(e.name)+'</a>':'<a class="btn primary" data-act="needNumber" href="#">Text '+esc(e.name)+'</a>';
+  h+='<button class="btn" data-act="copy">Copy</button>';
+  h+=isPick?'<button class="btn" data-act="unsent">Undo</button>':'<button class="btn" data-act="sent">I sent this one</button>';
+  return h+'</div></div>';
+}
+function personCard(p,info,ymd,kind){
+  var d=ensureDay(state,ymd), g=groupOf(p), open=!!expanded[p.id];
+  var h='<div class="card person'+(kind==='done'?' donecard':'')+'" data-pid="'+p.id+'">';
+  h+='<div class="phead"><div><b class="pname">'+esc(p.name)+'</b> <span class="chip cat '+p.cat+'">'+esc(relLabel(p))+'</span></div>';
+  h+='<div class="psub">'+(info.last?'Last reached out '+ago(info.gap):'Not logged yet here')+' &middot; '+everyLabel(p.cadence)+(info.overdue&&!info.reachedToday?' <b class="late">overdue</b>':'')+'</div></div>';
+  if(info.reachedToday){
+    var le=state.log.filter(function(x){return x.pid===p.id&&x.date===ymd;}).slice(-1)[0];
+    h+='<div class="banner ok">&#10003; Reached out today ('+esc(le.how)+'). Nice.</div>';
+  } else {
+    var why=PERSON_WHY.filter(function(x){return x.split('|')[0]===g;});
+    var wl=why[(dayNum(ymd)+p.name.length)%why.length].split('|')[1];
+    h+='<p class="whyline">'+esc(personTpl(wl,p))+'</p>';
+    if(g==='x') h+='<details class="tips"><summary>Reconnecting tips</summary><ul>'+FALLEN_TIPS.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></details>';
+  }
+  var call=telLink(p.number);
+  h+='<div class="btns small">'+(call?'<a class="btn" href="'+esc(call)+'">Call</a>':'')+
+    '<button class="btn" data-act="otherToggle" data-pid="'+p.id+'">I reached out another way</button>'+
+    (info.reachedToday?'':'<button class="btn" data-act="snooze" data-pid="'+p.id+'">Not today</button>')+
+    '<button class="btn" data-act="toggleDrafts" data-pid="'+p.id+'">'+(open?'Hide drafts':'Show drafts')+'</button></div>';
+  if(otherOpen[p.id]){
+    h+='<div class="otherform"><select id="how_'+p.id+'"><option value="call">We talked on the phone</option><option value="visit">We met in person</option><option value="voice">I sent a voice note</option><option value="other">Something else</option></select>'+
+      '<input id="note_'+p.id+'" placeholder="Optional note: what you talked about"><div class="btns"><button class="btn primary" data-act="otherSave" data-pid="'+p.id+'">Log it</button><button class="btn" data-act="otherToggle" data-pid="'+p.id+'">Cancel</button></div></div>';
+  }
+  if(open){
+    var e=ensureDrafts(state,p,ymd,rng), r=e.rounds.length-1, round=e.rounds[r];
+    h+='<h3 class="draftsh">Five '+(d.type==='appreciation'?'appreciation':d.type)+' drafts <small>set '+(r+1)+'</small></h3>';
+    if(!round.length) h+='<div class="note">Nothing left that passes your filters. Loosen your blocked words in Settings.</div>';
+    round.forEach(function(o,i){h+=draftCard(p.id,e,r,i,o);});
+    h+='<button class="btn big" data-act="regen" data-pid="'+p.id+'">Regenerate five fresh ones</button>';
+    save();
+  }
+  return h+'</div>';
+}
+function renderToday(){
+  var np=nowP(), ymd=np.ymd, d=ensureDay(state,ymd), s=S();
+  var h='';
+  if(!state.people.length){
+    return '<div class="card"><h2 style="margin-top:4px">Add your first person</h2><p class="fine">Patience works one person at a time. Add someone you want to stay close to, and it will hand you five honest drafts.</p><button class="btn primary big" data-act="addPerson">Add someone</button></div>';
+  }
+  var pt=pickToday(state,ymd), st=stats(state,ymd);
+  var anyToday=state.log.some(function(e){return e.date===ymd;});
+  var after=np.hour*60+np.minute>=timeMin(s.remindTime);
+  if(!anyToday&&after) h+='<div class="banner"><b>It\'s past '+esc(fmtTime(s.remindTime))+'.</b> You haven\'t reached out to anyone today. Pick one person below. Even a short, honest text counts.</div>';
+  else if(!anyToday) h+='<div class="note">Reminder set for '+esc(fmtTime(s.remindTime))+' ('+esc(s.tz.replace(/_/g,' '))+'). Change it in Settings.</div>';
+  else h+='<div class="banner ok"><b>Nice. You reached out today.</b> Want to do one more? Open any card below.</div>';
+  h+='<div class="stats"><span><b>'+st.weekPeople+'</b> '+(st.weekPeople===1?'person':'people')+' reached this week</span><span><b>'+st.streak+'</b> day streak</span></div>';
+  h+='<div class="dayhead"><div class="date">'+esc(prettyDate(ymd))+'</div><span class="chip '+d.type+'">'+TYPE_LABEL[d.type]+'</span></div><div class="fine" style="margin-top:0">'+esc(TYPE_HINT[d.type])+'</div>';
+  h+='<div class="card personal"><div class="eyebrow">For you</div><p>'+esc(FOR_YOU[d.forYou])+'</p></div>';
+  var w=WHY_GENERAL[d.why];
+  h+='<div class="card why"><div class="eyebrow">Why it matters &middot; '+esc(w.a)+'</div><p>'+esc(w.text)+'</p></div>';
+  h+='<h2>Today\'s people</h2>';
+  if(!pt.picks.length&&!pt.done.length) h+='<div class="note">Nobody is due today. You\'re ahead. Pick anyone below if you feel like it.</div>';
+  if(!pt.picks.length&&pt.done.length) h+='<div class="note">Everyone who was due has been reached. Pick anyone below to do more.</div>';
+  pt.picks.forEach(function(p,ix){if(ix===0&&expanded[p.id]===undefined)expanded[p.id]=true;h+=personCard(p,pt.info[p.id],ymd,'pick');});
+  pt.done.forEach(function(p){h+=personCard(p,pt.info[p.id],ymd,'done');});
+  if(pt.others.length){
+    h+='<details class="sect" data-sec="others"'+(openSections.others?' open':'')+'><summary>Anyone else? ('+pt.others.length+')</summary><div class="sbody">';
+    pt.others.forEach(function(p){var i=pt.info[p.id];h+='<div class="row orow"><div class="grow"><b>'+esc(p.name)+'</b><div class="fine" style="margin:0">'+esc(relLabel(p))+' &middot; '+(i.last?ago(i.gap):'not logged')+(p.paused?' &middot; paused':'')+'</div></div><button class="btn" data-act="addExtra" data-pid="'+p.id+'">Draft for '+esc(p.name)+'</button></div>';});
+    h+='</div></details>';
+  }
+  return h;
+}
+function renderPeople(){
+  if(view==='edit') return renderEdit();
+  var ymd=nowP().ymd, h='<h2>People</h2><button class="btn primary big" data-act="addPerson" style="margin-top:0">Add someone</button>';
+  if(!state.people.length) h+='<div class="note">Nobody yet.</div>';
+  CAT_ORDER.forEach(function(c){
+    var list=state.people.filter(function(p){return p.cat===c;}); if(!list.length) return;
+    h+='<div class="setlabel">'+esc(CATS[c].label)+'</div>';
+    list.forEach(function(p){var i=dueInfo(state,p,ymd);h+='<div class="card prow" data-act="editPerson" data-pid="'+p.id+'"><b>'+esc(p.name)+'</b> <span class="fine">'+esc(p.rel)+'</span><div class="fine" style="margin:2px 0 0">'+(i.last?'Last '+ago(i.gap):'Not logged')+' &middot; '+everyLabel(p.cadence)+(p.paused?' &middot; <b>paused</b>':'')+(i.due&&!p.paused?' &middot; <b class="late">due</b>':'')+'</div></div>';});
+  });
+  return h;
+}
+function renderEdit(){
+  var p=editId==='new'?null:personById(editId);
+  var h='<h2>'+(p?'Edit '+esc(p.name):'Add someone')+'</h2><div class="card">'+personForm(p,'pf_')+'</div>';
+  h+='<div class="btns"><button class="btn primary big" data-act="savePerson">Save</button><button class="btn big" data-act="cancelEdit">Cancel</button></div>';
+  if(p){h+='<div class="btns"><button class="btn" data-act="pausePerson">'+(p.paused?'Resume reminders for this person':'Pause this person')+'</button><button class="btn danger" data-act="deletePerson">Delete</button></div>';}
+  return h;
+}
+function renderLog(){
+  var names={}; state.people.forEach(function(p){names[p.id]=p.name;});
+  var list=state.log.filter(function(e){return !logFilter||e.pid===logFilter;}).sort(function(a,b){return a.ts<b.ts?1:-1;});
+  var h='<h2>I reached out</h2><select data-act="logFilter"><option value="">Everyone</option>'+state.people.map(function(p){return '<option value="'+p.id+'"'+(logFilter===p.id?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select>';
+  h+='<div class="btns"><button class="btn" data-act="export">Export</button><button class="btn danger" data-act="clearLog">Clear log</button></div>';
+  if(!list.length) h+='<div class="note">Nothing logged yet. Tap "I sent this one" on a draft, or "I reached out another way" on a person.</div>';
+  var how={text:'Text',call:'Call',visit:'In person',voice:'Voice note',other:'Other'};
+  list.forEach(function(e){
+    h+='<div class="card hist"><div class="dayhead"><div class="date">'+esc(names[e.pid]||'(removed)')+'</div><span class="fine">'+esc(e.date)+' &middot; '+esc(how[e.how]||e.how)+(e.type?' &middot; '+esc(e.type):'')+'</span></div>';
+    if(e.text) h+='<div class="hopt">'+esc(e.text)+'</div>';
+    if(e.note) h+='<div class="meta">Note: '+esc(e.note)+'</div>';
+    h+='<button class="link" data-act="delLog" data-id="'+e.id+'">Delete this entry</button></div>';
+  });
+  return h;
+}
+function sect(id,title,inner){return '<details class="sect" data-sec="'+id+'"'+(openSections[id]?' open':'')+'><summary>'+title+'</summary><div class="sbody">'+inner+'</div></details>';}
+function listEditor(key,label){
+  var s=S(),h='';
+  s[key].forEach(function(x,i){h+='<div class="row"><input data-act="renameList" data-key="'+key+'" data-i="'+i+'" value="'+esc(x)+'"><button class="icon del" data-act="delList" data-key="'+key+'" data-i="'+i+'" aria-label="Remove">&#10005;</button></div>';});
+  h+='<div class="row"><input id="new_'+key+'" placeholder="Add your own"><button class="btn" data-act="addList" data-key="'+key+'">Add</button></div>';
+  return h;
+}
+function renderSettings(){
+  var s=S(),h='<h2>Settings</h2>';
+  var perm=(typeof Notification!=='undefined')?Notification.permission:'unsupported';
+  var rm='<label class="lbl" for="rtime">Remind me at</label><input id="rtime" type="time" data-act="remTime" value="'+esc(s.remindTime)+'">';
+  rm+='<label class="lbl" for="rtz">In this time zone</label>'+zoneSelect('rtz','remTz',s.tz);
+  rm+='<div class="fine">Detected on this device: '+esc(deviceZone().replace(/_/g,' '))+'. <button class="link" data-act="useDeviceZone">Use it</button></div>';
+  rm+='<div class="fine">While Patience is open, you get a banner at '+esc(fmtTime(s.remindTime))+' if you haven\'t reached out yet, plus a notification if you allow it.</div>';
+  rm+='<div class="fine">Notification permission: <b>'+esc(perm)+'</b></div>';
+  if(perm!=='unsupported') rm+='<button class="btn" data-act="notifOn">'+(perm==='granted'?'Send a test notification':'Allow notifications')+'</button>';
+  rm+='<button class="btn primary" data-act="downloadIcs">Add a daily alarm to my calendar</button><div class="fine">This downloads a small calendar file. Open it and your phone\'s calendar adds a daily alert at '+esc(fmtTime(s.remindTime))+', which works even when this page is closed.</div>';
+  h+=sect('reminder','Reminder',rm);
+  var dr='<label class="lbl" for="maxp">People to suggest each day</label><select id="maxp" data-act="maxPer">'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(s.maxPerDay===n?' selected':'')+'>'+n+'</option>';}).join('')+'</select>';
+  dr+='<label class="lbl" for="asks">Add a real next step to drafts <small>(a specific ask like "Can I call you this week?", or for someone you\'ve fallen out with, a no-pressure line)</small></label><select id="asks" data-act="setAsks">'+[['always','Always'],['sometimes','Sometimes'],['off','Never']].map(function(k){return '<option value="'+k[0]+'"'+(s.asks===k[0]?' selected':'')+'>'+k[1]+'</option>';}).join('')+'</select>';
+  dr+='<div class="fine">Patience always blocks stock excuses and empty promises, like "been so busy" or "we should catch up sometime", so drafts stay honest.</div>';
+  h+=sect('drafts','Drafts',dr);
+  var v='<label class="lbl" for="tone">Tone</label><select id="tone" data-act="setTone">'+Object.keys(TONES).map(function(k){return '<option value="'+k+'"'+(s.tone===k?' selected':'')+'>'+esc(TONES[k].label)+'</option>';}).join('')+'</select>';
+  if(s.tone==='custom') v+='<label class="lbl" for="leads">My lead-ins <small>(one per line)</small></label><textarea id="leads" rows="4" data-act="setLeads" placeholder="Quick thought:">'+esc(s.customLeads.join('\n'))+'</textarea>';
+  v+='<label class="lbl" for="slang">My slang and phrases <small>(one per line, sprinkled in sometimes)</small></label><textarea id="slang" rows="3" data-act="setSlang" placeholder="Words or phrases you like to use">'+esc(s.slang.join('\n'))+'</textarea>';
+  v+='<label class="lbl" for="freq">How often</label><select id="freq" data-act="setFreq">'+[['off','Never'],['some','Now and then'],['lots','A lot']].map(function(k){return '<option value="'+k[0]+'"'+(s.slangFreq===k[0]?' selected':'')+'>'+k[1]+'</option>';}).join('')+'</select>';
+  v+='<label class="lbl" for="blk">Words I never want used <small>(commas or new lines)</small></label><textarea id="blk" rows="2" data-act="setBlocked">'+esc(s.blocked.join(', '))+'</textarea>';
+  v+='<div class="fine">Always blocked (heavy topics and stock excuses): <span class="chips">'+HEAVY.concat(COPOUT).filter(function(x,i,a){return a.indexOf(x)===i;}).map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</span></div>';
+  v+='<div class="lbl">Word swaps <small>(applied to drafts)</small></div>';
+  s.swaps.forEach(function(w,i){v+='<div class="row"><input data-act="swapFrom" data-i="'+i+'" value="'+esc(w.from)+'"><span class="arrow">&rarr;</span><input data-act="swapTo" data-i="'+i+'" value="'+esc(w.to)+'"><button class="icon del" data-act="delSwap" data-i="'+i+'" aria-label="Remove">&#10005;</button></div>';});
+  v+='<div class="row"><input id="swFrom" placeholder="Replace this"><span class="arrow">&rarr;</span><input id="swTo" placeholder="With this"><button class="btn" data-act="addSwap">Add</button></div>';
+  v+='<label class="lbl" for="samples">Texts I\'ve written <small>(paste a few)</small></label><textarea id="samples" rows="4" data-act="setSamples">'+esc(s.samples)+'</textarea><div class="fine">Stored on this phone only, for future AI style matching. They don\'t change drafts yet.</div>';
+  h+=sect('voice','My voice',v);
+  var so='<div class="seg"><button class="'+(s.signoffMode==='rotate'?'on':'')+'" data-act="soMode" data-v="rotate">Rotate</button><button class="'+(s.signoffMode==='fixed'?'on':'')+'" data-act="soMode" data-v="fixed">Always the same</button></div>';
+  if(s.signoffMode==='fixed') so+='<label class="lbl" for="fixso">Always use</label><select id="fixso" data-act="fixSo">'+s.signoffs.map(function(x){return '<option'+(x===s.fixedSignoff?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>';
+  so+='<div class="lbl">Sign-offs</div>'+listEditor('signoffs')+'<div class="lbl">Sign-offs for someone you\'ve fallen out with</div>'+listEditor('signoffsFallen');
+  h+=sect('signoffs','Sign-offs',so);
+  var d='<button class="btn" data-act="export">Export everything</button><label class="btn" for="impfile" style="margin-top:8px">Import a backup</label><input id="impfile" type="file" accept="application/json,.json" data-act="import" style="display:none"><div class="fine">Export includes the phone numbers you saved, so keep the file private.</div><button class="btn danger" data-act="resetAll">Erase everything on this phone</button><div class="fine">All data lives in this browser\'s local storage. No account, no server, no tracking.</div>';
+  h+=sect('data','Your data',d);
+  return h;
+}
+function renderHelp(){
+  return '<h2>Help</h2><div class="card help"><h3>What Patience is for</h3><p>For people who care a lot and forget to show it. Each day it picks who is due, and gives five honest drafts. You edit one, tap Text, and send it yourself. Then you tap "I sent this one" so it can keep track.</p>'+
+  '<h3>Appreciation, joke and wisdom days</h3><p>Days rotate through three kinds: tell them what you appreciate, send something that makes them smile, or share a real thought with a question. Adding a few personal details for someone (what you appreciate, a shared memory, what\'s going on in their life) is what makes drafts specific instead of generic.</p>'+
+  '<h3>Honest, not a cop-out</h3><p>Drafts own the gap when you\'ve been quiet, without making excuses, and can include a concrete next step like a call or coffee. Stock lines like "I\'ve been so busy" and "we should catch up sometime" are blocked.</p>'+
+  '<h3>Someone you\'ve fallen out with</h3><p>Choose "Fallen out, reconnecting". Drafts become short and low-pressure, with no demand for a reply. They own your part, don\'t reopen the argument, and leave the door open. If there is no answer, don\'t chase. Send one light hello in a few weeks.</p>'+
+  '<h3>Reminders</h3><p>Pick your time and time zone in Settings. This page shows a banner and can send a notification while it is open. For a reminder that works when the page is closed, use "Add a daily alarm to my calendar" in Settings.</p>'+
+  '<h3>If the Text button does nothing</h3><p>Some browsers block text links. Use Copy, open Messages, and paste. Opening this file directly in Safari or Chrome also helps.</p>'+
+  '<h3>Add to Home Screen</h3><p>iPhone: Share, then Add to Home Screen. Android: browser menu, then Add to Home screen or Install app. Your data stays in the browser it was saved in.</p>'+
+  '<h3>Privacy</h3><p>Everything is stored only in this browser. Nothing goes online and nothing is sent for you. Use Export now and then. Clearing browser data erases it.</p></div>';
+}
+function renderSetup(){
+  var h='<div class="card setup"><h2 style="margin-top:4px">Welcome to Patience</h2><p>For people who mean well and forget to show it. Add someone you want to stay close to. Each day Patience hands you five honest drafts. You pick one, edit it, and send it yourself. Nothing is ever sent for you, and everything stays on this phone.</p></div>';
+  h+='<div class="card"><div class="eyebrow">Who\'s first?</div>'+personForm(setupDraft.person,'su_')+'</div>';
+  h+='<div class="card"><div class="eyebrow">Daily reminder</div><label class="lbl" for="su_time">Remind me at</label><input id="su_time" type="time" value="15:00"><label class="lbl" for="su_tz">Time zone</label>'+zoneSelect('su_tz','noop',deviceZone())+'</div>';
+  h+='<button class="btn primary big" data-act="setupGo">Start</button><button class="link" data-act="setupSkip">Skip adding someone for now</button>';
+  return h;
+}
+function render(){
+  var app=document.getElementById('app');
+  if(!S().setupDone) view='setup';
+  var html=view==='setup'?renderSetup():view==='today'?renderToday():(view==='people'||view==='edit')?renderPeople():view==='log'?renderLog():view==='settings'?renderSettings():renderHelp();
+  app.innerHTML=html;
+  document.getElementById('navbar').style.display=view==='setup'?'none':'flex';
+  var tabs=document.querySelectorAll('nav button'),cur=view==='edit'?'people':view;
+  for(var i=0;i<tabs.length;i++)tabs[i].className=(tabs[i].getAttribute('data-view')===cur)?'on':'';
+}
+function go(v){view=v;render();window.scrollTo(0,0);}
+
+/* ---------- export / import ---------- */
+function exportJSON(){return JSON.stringify({app:'Patience',exportedAt:new Date().toISOString(),state:state},null,2);}
+function importJSON(text){
+  var o=JSON.parse(text); var st=o&&o.state?o.state:o;
+  if(!st||!Array.isArray(st.people)||!Array.isArray(st.log)) throw new Error('not a Patience backup');
+  state=normalizeState(st); state.settings.setupDone=true; save();
+}
+
+/* ---------- events ---------- */
+function cardCtx(el){var c=el.closest('.opt');return c?{pid:c.getAttribute('data-pid'),r:+c.getAttribute('data-r'),i:+c.getAttribute('data-i'),card:c}:null;}
+function onClick(ev){
+  var el=ev.target.closest('[data-act]'); if(!el) return;
+  var act=el.getAttribute('data-act'),s=S(),ymd=nowP().ymd,pid=el.getAttribute('data-pid'),cx=cardCtx(el),p;
+  switch(act){
+    case 'sms': el.setAttribute('href',smsLink(personById(cx.pid).number,cx.card.querySelector('textarea').value)); return;
+    case 'needNumber': ev.preventDefault(); editId=cx.pid; view='edit'; toast('Add a phone number first, or use Copy.'); render(); return;
+    case 'copy': ev.preventDefault(); copyText(cx.card.querySelector('textarea').value).then(function(ok){toast(ok?'Copied. Paste it in Messages.':'Couldn\'t copy. Press and hold the text, then copy.');}); return;
+    case 'sent':
+      p=personById(cx.pid); var e=state.days[ymd].people[cx.pid], txt=cx.card.querySelector('textarea').value;
+      if(e.picked) removeLog(state,e.picked.logId);
+      var le=logReach(state,{pid:cx.pid,ymd:ymd,how:'text',type:state.days[ymd].type,text:txt},rng);
+      e.picked={round:cx.r,idx:cx.i,logId:le.id}; save(); render(); toast('Logged. Good for you.'); return;
+    case 'unsent': var e2=state.days[ymd].people[cx.pid]; if(e2.picked){removeLog(state,e2.picked.logId);e2.picked=null;} save(); render(); toast('Unmarked.'); return;
+    case 'regen': p=personById(pid); var n=regenerate(state,p,ymd,rng); save(); render(); toast(n<5?'Only '+n+' fresh ones passed your filters.':'Five fresh ones.'); return;
+    case 'toggleDrafts': expanded[pid]=!expanded[pid]; render(); return;
+    case 'otherToggle': otherOpen[pid]=!otherOpen[pid]; render(); return;
+    case 'otherSave': logReach(state,{pid:pid,ymd:ymd,how:document.getElementById('how_'+pid).value,type:state.days[ymd]?state.days[ymd].type:'',note:document.getElementById('note_'+pid).value.trim()},rng); otherOpen[pid]=false; save(); render(); toast('Logged. Good for you.'); return;
+    case 'snooze': personById(pid).snoozeUntil=addDays(ymd,1); save(); render(); toast('Okay, I\'ll bring them back tomorrow.'); return;
+    case 'addExtra': var d=ensureDay(state,ymd); if(d.extra.indexOf(pid)<0)d.extra.push(pid); expanded[pid]=true; save(); render(); return;
+    case 'addPerson': editId='new'; view='edit'; render(); window.scrollTo(0,0); return;
+    case 'editPerson': editId=pid; view='edit'; render(); window.scrollTo(0,0); return;
+    case 'cancelEdit': view='people'; render(); return;
+    case 'pronPick': var row=el.parentNode.querySelectorAll('button'); for(var k=0;k<row.length;k++)row[k].className=''; el.className='on'; return;
+    case 'savePerson':
+      var o=readPersonForm('pf_'); if(!validatePerson(o)) return;
+      if(editId==='new'){var np2=newPerson(Object.assign(o,{created:ymd}),rng); state.people.push(np2); expanded[np2.id]=true;}
+      else {var q=personById(editId); Object.assign(q,o);}
+      save(); view='people'; render(); toast('Saved.'); return;
+    case 'pausePerson': var pp=personById(editId); pp.paused=!pp.paused; save(); render(); toast(pp.paused?'Paused. They won\'t be suggested.':'Resumed.'); return;
+    case 'deletePerson': if(confirm('Delete this person and their log entries?')){state.people=state.people.filter(function(x){return x.id!==editId;});state.log=state.log.filter(function(x){return x.pid!==editId;});save();view='people';render();toast('Deleted.');} return;
+    case 'delLog': removeLog(state,el.getAttribute('data-id')); Object.keys(state.days).forEach(function(k){var dd=state.days[k];Object.keys(dd.people).forEach(function(q2){var pk=dd.people[q2].picked;if(pk&&!state.log.some(function(x){return x.id===pk.logId;}))dd.people[q2].picked=null;});}); save(); render(); return;
+    case 'clearLog': if(confirm('Clear the whole log?')){state.log=[];Object.keys(state.days).forEach(function(k){var dd=state.days[k];Object.keys(dd.people).forEach(function(q3){dd.people[q3].picked=null;});});save();render();toast('Log cleared.');} return;
+    case 'export': dl('patience-export-'+ymd+'.json','application/json',exportJSON()); toast('Export downloaded.'); return;
+    case 'resetAll': if(confirm('Erase everything on this phone: people, log and settings?')){state=emptyState();save();view='setup';setupDraft={};render();} return;
+    case 'useDeviceZone': s.tz=deviceZone(); save(); render(); return;
+    case 'downloadIcs': dl('patience-daily-reminder.ics','text/calendar',buildICS(s,ymd)); toast('Open the file to add the alarm to your calendar.'); return;
+    case 'notifOn':
+      if(typeof Notification==='undefined') return;
+      if(Notification.permission==='granted'){fireNotification(true);return;}
+      Notification.requestPermission().then(function(pm){s.notifOn=(pm==='granted');save();render();toast(pm==='granted'?'Notifications on.':'Notifications weren\'t allowed.');}); return;
+    case 'soMode': s.signoffMode=el.getAttribute('data-v'); save(); render(); return;
+    case 'delList': var key=el.getAttribute('data-key'),ix=+el.getAttribute('data-i'); if(s[key].length<=1){toast('Keep at least one.');return;} s[key].splice(ix,1); if(s.signoffs.indexOf(s.fixedSignoff)<0)s.fixedSignoff=s.signoffs[0]; save(); render(); return;
+    case 'addList': var k2=el.getAttribute('data-key'),v=document.getElementById('new_'+k2).value.trim(); if(!v)return; if(findBlocked(v,s)){toast('That has a blocked word or a stock excuse.');return;} s[k2].push(v); save(); render(); return;
+    case 'delSwap': s.swaps.splice(+el.getAttribute('data-i'),1); save(); render(); return;
+    case 'addSwap': var f=document.getElementById('swFrom').value.trim(),t=document.getElementById('swTo').value.trim(); if(!f||!t){toast('Fill in both boxes.');return;} s.swaps.push({from:f,to:t}); save(); render(); return;
+    case 'setupGo':
+      var po=readPersonForm('su_'); if(!validatePerson(po)) return;
+      var tm=document.getElementById('su_time').value||'15:00'; s.remindTime=tm; s.tz=document.getElementById('su_tz').value||deviceZone();
+      var ps=newPerson(Object.assign(po,{created:ymd}),rng); state.people.push(ps); expanded[ps.id]=true; s.setupDone=true; save(); view='today'; render(); checkReminder(); window.scrollTo(0,0); toast('All set. Here\'s today.'); return;
+    case 'setupSkip': s.remindTime=document.getElementById('su_time').value||'15:00'; s.tz=document.getElementById('su_tz').value||deviceZone(); s.setupDone=true; save(); view='today'; render(); return;
+  }
+}
+function onChange(ev){
+  var el=ev.target.closest('[data-act]'); if(!el) return;
+  var act=el.getAttribute('data-act'),s=S(),v=el.value,key=el.getAttribute('data-key'),i=parseInt(el.getAttribute('data-i'),10);
+  switch(act){
+    case 'catChange': var pre=el.getAttribute('data-pre'),cad=document.getElementById(pre+'cad'); if(cad) cad.value=String(CATS[v].cad); return;
+    case 'remTime': if(v){s.remindTime=v;save();render();toast('Reminder set for '+fmtTime(v)+'.');} return;
+    case 'remTz': s.tz=v; save(); render(); toast('Time zone saved.'); return;
+    case 'maxPer': s.maxPerDay=+v; save(); return;
+    case 'setAsks': s.asks=v; save(); return;
+    case 'setTone': s.tone=v; save(); render(); return;
+    case 'setLeads': s.customLeads=lines(v).filter(function(x){return !findBlocked(x,s);}); save(); render(); return;
+    case 'setSlang': s.slang=lines(v).filter(function(x){return !findBlocked(x,s);}); save(); render(); return;
+    case 'setFreq': s.slangFreq=v; save(); return;
+    case 'setBlocked': s.blocked=words(v); save(); render(); return;
+    case 'swapFrom': s.swaps[i].from=v.trim(); save(); return;
+    case 'swapTo': s.swaps[i].to=v.trim(); save(); return;
+    case 'setSamples': s.samples=v; save(); toast('Saved.'); return;
+    case 'fixSo': s.fixedSignoff=v; save(); return;
+    case 'renameList': v=v.trim(); if(!v||findBlocked(v,s)){render();return;} if(key==='signoffs'&&s.fixedSignoff===s.signoffs[i])s.fixedSignoff=v; s[key][i]=v; save(); render(); return;
+    case 'logFilter': logFilter=v; render(); return;
+    case 'import':
+      var fl=el.files&&el.files[0]; if(!fl) return;
+      var rd=new FileReader(); rd.onload=function(){ if(!confirm('Replace everything on this phone with this backup?')) return; try{importJSON(String(rd.result));view='today';render();toast('Backup restored.');}catch(e){toast('That file isn\'t a Patience backup.');} }; rd.readAsText(fl); return;
+  }
+}
+function onInput(ev){
+  var el=ev.target; if(el.getAttribute('data-act')!=='edit') return;
+  var cx=cardCtx(el), ymd=nowP().ymd, d=state.days[ymd]; if(!d||!d.people[cx.pid]||!d.people[cx.pid].rounds[cx.r]||!d.people[cx.pid].rounds[cx.r][cx.i]) return;
+  d.people[cx.pid].rounds[cx.r][cx.i].text=el.value;
+  var a=cx.card.querySelector('a[data-act="sms"]'); if(a) a.setAttribute('href',smsLink(personById(cx.pid).number,el.value));
+  var pk=d.people[cx.pid].picked; if(pk&&pk.round===cx.r&&pk.idx===cx.i){state.log.forEach(function(l){if(l.id===pk.logId)l.text=el.value;});}
+  save();
+}
+
+/* ---------- reminder ---------- */
+function fireNotification(test){
+  if(typeof Notification==='undefined'||Notification.permission!=='granted') return false;
+  try{
+    var n=new Notification('Patience: reach out to someone',{body:'One person, one honest message. Open Patience and pick a draft.',tag:'patience-daily'});
+    n.onclick=function(){window.focus();go('today');n.close();};
+    if(test) toast('Test sent.');
+    return true;
+  }catch(e){if(test)toast('This browser blocked it.');return false;}
+}
+function checkReminder(){
+  var s=S(); if(!s.setupDone||!state.people.length) return;
+  var np=nowP(), any=state.log.some(function(e){return e.date===np.ymd;});
+  if(np.hour*60+np.minute>=timeMin(s.remindTime)&&!any&&s.lastNotified!==np.ymd){
+    s.lastNotified=np.ymd; save();
+    if(s.notifOn||(typeof Notification!=='undefined'&&Notification.permission==='granted')) fireNotification(false);
+    if(view==='today') render();
+  }
+}
+function init(){
+  state=loadState(); view=S().setupDone?'today':'setup';
+  document.addEventListener('click',onClick);document.addEventListener('change',onChange);document.addEventListener('input',onInput);
+  document.addEventListener('toggle',function(ev){var d=ev.target;if(d&&d.getAttribute&&d.getAttribute('data-sec'))openSections[d.getAttribute('data-sec')]=d.open;},true);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){checkReminder();if(view==='today'||view==='log')render();}});
+  var nav=document.querySelectorAll('nav button');
+  for(var i=0;i<nav.length;i++)nav[i].addEventListener('click',function(ev){go(ev.currentTarget.getAttribute('data-view'));});
+  render(); checkReminder(); setInterval(checkReminder,30000);
+}
+if (typeof document!=='undefined' && typeof window!=='undefined') { if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init(); }
+if (typeof globalThis.__PATIENCE_TEST__!=='undefined') {
+  globalThis.__PATIENCE_TEST__.core={APPRECIATION:APPRECIATION,JOKES:JOKES,WISDOM:WISDOM,FOR_YOU:FOR_YOU,WHY_GENERAL:WHY_GENERAL,PERSON_WHY:PERSON_WHY,ASKS:ASKS,TONES:TONES,BANKS:BANKS,HEAVY:HEAVY,COPOUT:COPOUT,CATS:CATS,
+   emptyState:emptyState,newPerson:newPerson,dayType:dayType,dayNum:dayNum,partsIn:partsIn,fmtTime:fmtTime,addDays:addDays,pickToday:pickToday,dueInfo:dueInfo,stats:stats,
+   ensureDay:ensureDay,ensureDrafts:ensureDrafts,regenerate:regenerate,logReach:logReach,removeLog:removeLog,generateDrafts:generateDrafts,findBlocked:findBlocked,
+   smsLink:smsLink,telLink:telLink,normalizeNumber:normalizeNumber,buildICS:buildICS,personTpl:personTpl,applySwaps:applySwaps,groupOf:groupOf};
+}
+
+</script>
+</body>
+</html>
