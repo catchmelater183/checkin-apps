@@ -95,9 +95,28 @@ details.inner{margin:14px 0 4px;background:var(--card2)}details.inner summary{fo
 .card.setup p{color:var(--dim)}
 label.btn{cursor:pointer}
 .chip{white-space:nowrap}
+
+#opening{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 28px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 30%,#2a2433 0%,#1a1b24 55%,#101218 100%);transition:opacity .45s ease,visibility .45s ease}
+#opening.gone{opacity:0;visibility:hidden;pointer-events:none}
+.vwrap{max-width:460px;text-align:center;animation:vfade 1.6s ease both}
+@keyframes vfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vmark{width:46px;height:2px;background:var(--acc);margin:0 auto 34px;border-radius:2px;opacity:.8}
+.verse{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.5;color:#f3eee4;font-weight:400}
+.vcite{margin-top:22px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--acc2);letter-spacing:.5px}
+.vbtn{margin-top:46px;min-width:200px;min-height:56px;padding:0 34px;border-radius:99px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-size:18px;font-weight:600;letter-spacing:1px;cursor:pointer}
+.vbtn:active,.vbtn:focus-visible{background:var(--acc);color:#241a07;outline:none}
+@media (prefers-reduced-motion:reduce){.vwrap{animation:none}#opening{transition:none}}
 </style>
 </head>
 <body>
+<div id="opening" role="dialog" aria-modal="true" aria-label="Opening verse">
+<div class="vwrap">
+<div class="vmark" aria-hidden="true"></div>
+<blockquote class="verse">Love is patient, love is kind. It does not envy, it does not boast, it is not proud.</blockquote>
+<div class="vcite">1 Corinthians 13:4</div>
+<button id="beginBtn" class="vbtn" data-act="begin" autofocus>Begin</button>
+</div>
+</div>
 <header><h1>Patience</h1><span>honest check-ins with the people who matter</span></header>
 <main id="app"></main>
 <nav id="navbar">
@@ -968,6 +987,7 @@ function onClick(ev){
   var el=ev.target.closest('[data-act]'); if(!el) return;
   var act=el.getAttribute('data-act'),s=S(),ymd=nowP().ymd,pid=el.getAttribute('data-pid'),cx=cardCtx(el),p;
   switch(act){
+    case 'begin': closeOpening(); return;
     case 'sms': el.setAttribute('href',smsLink(personById(cx.pid).number,cx.card.querySelector('textarea').value)); return;
     case 'needNumber': ev.preventDefault(); editId=cx.pid; view='edit'; toast('Add a phone number first, or use Copy.'); render(); return;
     case 'copy': ev.preventDefault(); copyText(cx.card.querySelector('textarea').value).then(function(ok){toast(ok?'Copied. Paste it in Messages.':'Couldn\'t copy. Press and hold the text, then copy.');}); return;
@@ -1069,7 +1089,15 @@ function checkReminder(){
     if(view==='today') render();
   }
 }
+function closeOpening(){
+  var o=document.getElementById('opening'); if(!o) return;
+  o.className='gone';
+  ['app','navbar'].forEach(function(id){var e=document.getElementById(id); if(e) e.removeAttribute('inert');});
+  setTimeout(function(){if(o&&o.parentNode)o.style.display='none';},500);
+  window.scrollTo(0,0);
+}
 function init(){
+  ['app','navbar'].forEach(function(id){var e=document.getElementById(id); if(e) e.setAttribute('inert','');});
   state=loadState(); view=S().setupDone?'today':'setup';
   document.addEventListener('click',onClick);document.addEventListener('change',onChange);document.addEventListener('input',onInput);
   document.addEventListener('toggle',function(ev){var d=ev.target;if(d&&d.getAttribute&&d.getAttribute('data-sec'))openSections[d.getAttribute('data-sec')]=d.open;},true);
